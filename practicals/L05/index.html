@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L05 - Reading tool errors and missing replies</title>
+<style>
+  :root { --ink:#1d2733; --muted:#4a5868; --line:#c9d2dc; --accent:#1f6f8b; --bg:#ffffff; --soft:#f3f6f9; --warn:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  .banner { background:#fff6e0; border:1px solid #e3c677; color:var(--warn); padding:10px 12px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; background:var(--soft); }
+  .card .tag { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:10px 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; padding:4px 0; }
+  button, select { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #0b5cad; outline-offset:2px; }
+  .fb { border-left:4px solid var(--accent); padding:8px 12px; background:#eef6fa; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .small { font-size:.9rem; color:var(--muted); }
+  textarea, input[type=number] { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  textarea { width:100%; min-height:5em; }
+  .need { color:var(--muted); font-size:.9rem; min-height:1.4em; }
+  details { margin:8px 0; } summary { cursor:pointer; padding:4px 0; }
+  ol.log { padding-left:1.4em; } ol.log li { margin:4px 0; }
+  .st { font-weight:600; }
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}table{max-width:100%;table-layout:fixed}td,th{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <h1>L05 &middot; Reading tool errors and missing replies</h1>
+  <p class="banner" role="note"><strong>Illustrative scripted simulation (SIM-A), not live AI inference and not a real service.</strong> Every reply here is produced by a fixed rule written for this lesson, and the error names are our own teaching convention. Nothing is printed, sent, saved or uploaded. There is no score.</p>
+  <p>Course: AI Agents Explained &middot; Anchor lesson: Lesson 25 &middot; About 30 minutes &middot; No internet needed.</p>
+</header>
+<main>
+  <section aria-labelledby="task-h">
+    <h2 id="task-h">The setting</h2>
+    <p id="task-text"></p>
+    <p class="small">The assistant here is a script that sends six calls. Your job is to read each call against the interface, predict what comes back, and then see what the fixture returned and what that does and does not tell you.</p>
+  </section>
+  <section aria-labelledby="if-h">
+    <h2 id="if-h">1. The three operations</h2>
+    <div id="interfaces"></div>
+    <p class="small">The interface says what a call must contain. It does not say what the catalogue holds, and some calls in this exercise are scripted to fail in ways the interface cannot rule out.</p>
+  </section>
+  <form id="exercise" aria-labelledby="pr-h" novalidate>
+    <h2 id="pr-h">2. Predict before you reveal</h2>
+    <p>For each of the six calls, choose what you expect back. Any answer is fine, including &ldquo;Not sure&rdquo;. For the two saving calls, also say what the reply alone would let you conclude about the job book.</p>
+    <div id="cases"></div>
+    <p class="need" id="need" role="status" aria-live="polite"></p>
+    <p><button type="button" class="primary" id="reveal" disabled>Reveal what the fixture returned</button></p>
+  </form>
+  <section id="results" hidden aria-labelledby="res-h">
+    <h2 id="res-h" tabindex="-1">3. What the fixture returned</h2>
+    <div id="cards"></div>
+    <div id="pair"></div>
+  </section>
+  <section id="think" hidden aria-labelledby="think-h">
+    <h2 id="think-h">4. Think it through</h2>
+    <ol id="reflection"></ol>
+    <label for="notes">Your own notes (they stay in this page; nothing is saved or checked)</label>
+    <textarea id="notes" rows="4"></textarea>
+    <p><button type="button" id="start-again">Start again</button></p>
+  </section>
+</main>
+<footer class="small"><p>AI Agents Explained &middot; L05 &middot; Mode A (scripted simulation) &middot; Mukesh Kumar Singh &middot; All names and data are fictional. Licence: see LICENSING.md in the course repository.</p></footer>
+<script src="l05.js"></script>
+<script src="scenario.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.L05Engine, D = window.L05_DATA;
+  var OUT = ['matches', 'empty', 'missing_argument', 'unsupported_option', 'no_reply', 'saved', 'unsure'];
+  var BOOK = ['saved', 'not_saved', 'undetermined', 'unsure'];
+  function el(tag, attrs, text) { var n = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; }
+  function $(id) { return document.getElementById(id); }
+  function fmtArgs(a) { return Object.keys(a).length ? JSON.stringify(a) : '{}'; }
+
+  $('task-text').textContent = D.task.text;
+
+  D.interfaces.forEach(function (f) {
+    var d = el('div', { class: 'card' });
+    d.appendChild(el('h3', {}, f.name + (f.effect === 'write' ? ' (a write)' : ' (a read)')));
+    d.appendChild(el('p', {}, f.summary));
+    var t = el('table'); t.appendChild(el('caption', { class: 'small' }, 'Arguments for ' + f.name));
+    var hr = el('tr'); ['Argument', 'Kind', 'Required', 'Accepted values'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, h)); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th); var tb = el('tbody');
+    f.args.forEach(function (a) { var r = el('tr'); [a.name, a.type, a.required ? 'yes' : 'no', a.allowed].forEach(function (c) { r.appendChild(el('td', {}, c)); }); tb.appendChild(r); });
+    t.appendChild(tb); d.appendChild(t);
+    d.appendChild(el('p', { class: 'small' }, 'Returns: ' + f.returns));
+    $('interfaces').appendChild(d);
+  });
+  $('interfaces').appendChild(el('p', { class: 'small' }, 'Error kinds this teaching fixture can report: ' + E.ERRORS.join(', ') + '.'));
+
+  var casesBox = $('cases');
+  D.cases.forEach(function (c, i) {
+    var wrap = el('div', { class: 'card' });
+    wrap.appendChild(el('h3', {}, 'Call ' + (i + 1) + ': ' + c.call.tool));
+    wrap.appendChild(el('pre', {}, c.call.tool + ' ' + fmtArgs(c.call.args)));
+    var fs = el('fieldset'); fs.appendChild(el('legend', {}, 'What do you expect back from call ' + (i + 1) + '?'));
+    OUT.forEach(function (o, k) {
+      var lab = el('label'); var r = el('input', { type: 'radio', name: 'reply-' + c.id, value: o, id: 'reply-' + c.id + '-' + k });
+      lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + E.OUTCOME_TEXT[o])); fs.appendChild(lab);
+    });
+    wrap.appendChild(fs);
+    if (c.call.tool === 'save_job_draft') {
+      var fb = el('fieldset'); fb.appendChild(el('legend', {}, 'If no reply arrives, what can you conclude from the reply alone about the job book?'));
+      BOOK.forEach(function (o, k) {
+        var lab = el('label'); var r = el('input', { type: 'radio', name: 'book-' + c.id, value: o, id: 'book-' + c.id + '-' + k });
+        lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + E.BOOK_TEXT[o])); fb.appendChild(lab);
+      });
+      wrap.appendChild(fb);
+    }
+    casesBox.appendChild(wrap);
+  });
+
+  function answers() {
+    var a = {}, missing = [];
+    D.cases.forEach(function (c, i) {
+      var r = document.querySelector('input[name="reply-' + c.id + '"]:checked'); a[c.id] = { reply: r ? r.value : null, book: null };
+      if (!r) missing.push('the reply for call ' + (i + 1));
+      if (c.call.tool === 'save_job_draft') { var b = document.querySelector('input[name="book-' + c.id + '"]:checked'); a[c.id].book = b ? b.value : null; if (!b) missing.push('the job-book conclusion for call ' + (i + 1)); }
+    });
+    return { a: a, missing: missing };
+  }
+  function refresh() {
+    var s = answers();
+    if (s.missing.length === 0) { $('reveal').removeAttribute('disabled'); $('need').textContent = 'Ready: you can reveal the fixture replies.'; }
+    else { $('reveal').setAttribute('disabled', 'disabled'); $('need').textContent = 'Still to do: ' + s.missing.length + ' choice' + (s.missing.length === 1 ? '' : 's') + ' (' + s.missing.slice(0, 3).join('; ') + (s.missing.length > 3 ? '; and more' : '') + ').'; }
+  }
+  function hideResults() { $('results').hidden = true; $('think').hidden = true; $('cards').textContent = ''; $('pair').textContent = ''; }
+  $('exercise').addEventListener('change', function () { hideResults(); refresh(); });
+  $('exercise').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  function list(title, items) { var d = el('div'); d.appendChild(el('p', { class: 'st' }, title)); var u = el('ul'); items.forEach(function (x) { u.appendChild(el('li', {}, x)); }); d.appendChild(u); return d; }
+
+  $('reveal').addEventListener('click', function () {
+    var s = answers(); if (s.missing.length) return;
+    var cards = $('cards'); cards.textContent = ''; var runs = {};
+    D.cases.forEach(function (c, i) {
+      var r = E.runCase(D, c.id); runs[c.id] = r; var ref = D.reference[c.id];
+      var card = el('div', { class: 'card', role: 'region', 'aria-label': 'Call ' + (i + 1) });
+      card.appendChild(el('h3', {}, 'Call ' + (i + 1) + ': ' + ref.title));
+      card.appendChild(el('pre', {}, c.call.tool + ' ' + fmtArgs(c.call.args)));
+      card.appendChild(el('p', { class: 'st' }, 'Reply'));
+      card.appendChild(el('pre', {}, JSON.stringify(r.reply, null, 1)));
+      E.feedback(D, c.id, s.a[c.id].reply, s.a[c.id].book).forEach(function (t) { card.appendChild(el('p', { class: 'fb', role: 'status' }, t)); });
+      var jb = r.book_after_call.length ? r.book_after_call.join('; ') : 'empty';
+      card.appendChild(el('p', {}, 'Job book after this call (not visible to the caller): ' + jb + '.'));
+      card.appendChild(list('What the record shows', ref.known));
+      card.appendChild(list('What it does not show', ref.unknown));
+      r.followups.forEach(function (f) {
+        card.appendChild(el('p', { class: 'st' }, f.label + ' (scripted follow-up)'));
+        card.appendChild(el('pre', {}, f.tool + ' ' + fmtArgs(f.args) + '\n' + JSON.stringify(f.reply, null, 1)));
+      });
+      card.appendChild(list('Next steps this record supports', ref.supported));
+      card.appendChild(list('Next steps it does not support', ref.unsupported));
+      var dt = el('details'); dt.appendChild(el('summary', {}, 'Show the recorded events (' + r.events.length + ')'));
+      var ol = el('ol', { class: 'log' }); r.events.forEach(function (ev) { ol.appendChild(el('li', {}, 'Step ' + ev.step + ': ' + E.describe(ev))); });
+      dt.appendChild(ol); card.appendChild(dt);
+      cards.appendChild(card);
+    });
+    var w = D.cases.filter(function (c) { return c.call.tool === 'save_job_draft'; });
+    var pair = $('pair'); pair.textContent = '';
+    pair.appendChild(el('h3', {}, 'The two saving calls side by side'));
+    var t = el('table'); t.appendChild(el('caption', { class: 'small' }, 'Same kind of reply, different job book'));
+    var hr = el('tr'); ['', 'Reply the caller saw', 'Job book afterwards', 'After the later lookup'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, h)); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th); var tb = el('tbody');
+    w.forEach(function (c) { var r = runs[c.id], row = el('tr'); row.appendChild(el('th', { scope: 'row' }, c.call.args.request_key));
+      row.appendChild(el('td', {}, r.reply.error + ': ' + r.reply.detail)); row.appendChild(el('td', {}, r.book_final.length ? r.book_final.join('; ') : 'empty'));
+      row.appendChild(el('td', {}, r.followups[0].reply.count + ' draft' + (r.followups[0].reply.count === 1 ? '' : 's') + ' found')); tb.appendChild(row); });
+    t.appendChild(tb); pair.appendChild(t);
+    pair.appendChild(el('p', {}, 'The replies carry no information that separates these two cases. Only a lookup in the job book does. A missing acknowledgement is an unresolved question, not an answer.'));
+    var ref = $('reflection'); ref.textContent = ''; D.reflection.forEach(function (q) { ref.appendChild(el('li', {}, q)); });
+    $('results').hidden = false; $('think').hidden = false; $('res-h').focus();
+  });
+
+  $('start-again').addEventListener('click', function () {
+    HTMLFormElement.prototype.reset.call($('exercise')); hideResults(); $('notes').value = '';
+    refresh(); var first = document.querySelector('#cases input'); if (first) first.focus();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

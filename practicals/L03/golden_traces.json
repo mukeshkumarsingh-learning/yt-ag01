@@ -1,0 +1,6818 @@
+{
+ "A/fixed": {
+  "scenario_id": "A",
+  "controller": "fixed",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: template_unavailable"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "template_unavailable",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "template_unavailable",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "A/fallback": {
+  "scenario_id": "A",
+  "controller": "fallback",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "plan_complete",
+  "steps_used": 5,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable (the plan has a fallback for this)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "The plan says: if the requested template is unavailable, use the approved alternate Standard. The plan does not check what fields it has.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": true,
+     "name": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "template = Standard"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Standard has fields title, date, room"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Standard"
+    },
+    "rationale": "Plan step 2: fill in the workshop details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Standard"
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room",
+     "tool reported dropped: access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ],
+     "draft": null,
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room; dropped access_note"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     }
+    },
+    "rationale": "Plan step 3: export a draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     }
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ],
+     "draft": {
+      "id": "H-1",
+      "template": "Standard",
+      "fields": [
+       "title",
+       "date",
+       "room"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "Every step of the plan has run. This plan has no step that checks the result against the task.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "stop",
+    "reason": "plan_complete",
+    "detail": "Every step of the plan has run. This plan has no step that checks the result against the task."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": "Standard",
+   "fields": [
+    "title",
+    "date",
+    "room"
+   ],
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room"
+   },
+   "dropped": [
+    "access_note"
+   ],
+   "draft": {
+    "id": "H-1",
+    "template": "Standard",
+    "fields": [
+     "title",
+     "date",
+     "room"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": true,
+   "requested_error": "template_unavailable",
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "request_template:{\"name\":\"Standard\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "A/replan": {
+  "scenario_id": "A",
+  "controller": "replan",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 7,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable",
+     "plan revised (version 2): list templates > check each candidate's fields against the required fields > choose one that keeps them all > fill details > export draft"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": true,
+     "templates": [
+      {
+       "name": "Large-Print",
+       "status": "unavailable"
+      },
+      {
+       "name": "Standard",
+       "status": "available"
+      },
+      {
+       "name": "Plain-Access",
+       "status": "available"
+      },
+      {
+       "name": "Compact-Access",
+       "status": "available"
+      },
+      {
+       "name": "Poster",
+       "status": "available"
+      }
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "candidates = [Standard, Plain-Access, Compact-Access, Poster]"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Plain-Access",
+      "Compact-Access",
+      "Poster"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Large-Print (unavailable), Standard (available), Plain-Access (available), Compact-Access (available), Poster (available)"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "Check whether Standard keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "Standard rejected: lacks access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Plain-Access",
+      "Compact-Access",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Standard has fields title, date, room"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    },
+    "rationale": "Check whether Plain-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Plain-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "Plain-Access keeps every required field; selected = Plain-Access"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Plain-Access",
+      "Compact-Access",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Plain-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 1
+     },
+     "selected": "Plain-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Plain-Access has fields title, date, room, access_note"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Plain-Access"
+    },
+    "rationale": "A template that keeps every required field is chosen, so fill in the details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Plain-Access"
+    }
+   },
+   {
+    "step": 5,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Plain-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Plain-Access",
+      "Compact-Access",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Plain-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 1
+     },
+     "selected": "Plain-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 6,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 6,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Plain-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Every required field is filled, so export the draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 6,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Plain-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 6,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Plain-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 6,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Plain-Access",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Plain-Access",
+      "Compact-Access",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Plain-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 1
+     },
+     "selected": "Plain-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 7,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 7,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A draft exists and every required field was confirmed before it was made.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 7,
+    "type": "stop",
+    "reason": "goal_met",
+    "detail": "A draft exists and every required field was confirmed before it was made."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "list templates",
+    "check each candidate's fields against the required fields",
+    "choose one that keeps them all",
+    "fill details",
+    "export draft"
+   ],
+   "plan_version": 2,
+   "replans": 1,
+   "template": null,
+   "fields": null,
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Plain-Access",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": "template_unavailable",
+   "candidates": [
+    "Standard",
+    "Plain-Access",
+    "Compact-Access",
+    "Poster"
+   ],
+   "inspected": {
+    "Standard": [
+     "title",
+     "date",
+     "room"
+    ],
+    "Plain-Access": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ]
+   },
+   "rejected": {
+    "Standard": [
+     "access_note"
+    ]
+   },
+   "unknown": {},
+   "unavailable": [
+    "Large-Print"
+   ],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "list_templates:{}": 1,
+    "get_template_fields:{\"name\":\"Standard\"}": 1,
+    "get_template_fields:{\"name\":\"Plain-Access\"}": 1
+   },
+   "selected": "Plain-Access",
+   "stop": null,
+   "notes": []
+  }
+ },
+ "B/fixed": {
+  "scenario_id": "B",
+  "controller": "fixed",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: template_unavailable"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "template_unavailable",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "template_unavailable",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "B/fallback": {
+  "scenario_id": "B",
+  "controller": "fallback",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "plan_complete",
+  "steps_used": 5,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable (the plan has a fallback for this)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "The plan says: if the requested template is unavailable, use the approved alternate Standard. The plan does not check what fields it has.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": true,
+     "name": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "template = Standard"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Standard has fields title, date, room"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Standard"
+    },
+    "rationale": "Plan step 2: fill in the workshop details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Standard"
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room",
+     "tool reported dropped: access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ],
+     "draft": null,
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room; dropped access_note"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     }
+    },
+    "rationale": "Plan step 3: export a draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Standard",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     }
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room"
+     },
+     "dropped": [
+      "access_note"
+     ],
+     "draft": {
+      "id": "H-1",
+      "template": "Standard",
+      "fields": [
+       "title",
+       "date",
+       "room"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "Every step of the plan has run. This plan has no step that checks the result against the task.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "stop",
+    "reason": "plan_complete",
+    "detail": "Every step of the plan has run. This plan has no step that checks the result against the task."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": "Standard",
+   "fields": [
+    "title",
+    "date",
+    "room"
+   ],
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room"
+   },
+   "dropped": [
+    "access_note"
+   ],
+   "draft": {
+    "id": "H-1",
+    "template": "Standard",
+    "fields": [
+     "title",
+     "date",
+     "room"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": true,
+   "requested_error": "template_unavailable",
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "request_template:{\"name\":\"Standard\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "B/replan": {
+  "scenario_id": "B",
+  "controller": "replan",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "needs_decision",
+  "steps_used": 5,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable",
+     "plan revised (version 2): list templates > check each candidate's fields against the required fields > choose one that keeps them all > fill details > export draft"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": true,
+     "templates": [
+      {
+       "name": "Large-Print",
+       "status": "unavailable"
+      },
+      {
+       "name": "Standard",
+       "status": "available"
+      },
+      {
+       "name": "Plain-Access",
+       "status": "unavailable"
+      },
+      {
+       "name": "Compact-Access",
+       "status": "unavailable"
+      },
+      {
+       "name": "Poster",
+       "status": "available"
+      }
+     ]
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "candidates = [Standard, Poster]"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Large-Print (unavailable), Standard (available), Plain-Access (unavailable), Compact-Access (unavailable), Poster (available)"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "Check whether Standard keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "Standard rejected: lacks access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Standard has fields title, date, room"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    },
+    "rationale": "Check whether Poster keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Poster",
+     "fields": [
+      "title",
+      "date",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "Poster rejected: lacks room"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Standard": [
+       "access_note"
+      ],
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Poster\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Poster has fields title, date, access_note"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "No available template keeps every required field. The plan should not quietly drop one, so a person must decide.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "stop",
+    "reason": "needs_decision",
+    "detail": "No available template keeps every required field. The plan should not quietly drop one, so a person must decide."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "list templates",
+    "check each candidate's fields against the required fields",
+    "choose one that keeps them all",
+    "fill details",
+    "export draft"
+   ],
+   "plan_version": 2,
+   "replans": 1,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": "template_unavailable",
+   "candidates": [
+    "Standard",
+    "Poster"
+   ],
+   "inspected": {
+    "Standard": [
+     "title",
+     "date",
+     "room"
+    ],
+    "Poster": [
+     "title",
+     "date",
+     "access_note"
+    ]
+   },
+   "rejected": {
+    "Standard": [
+     "access_note"
+    ],
+    "Poster": [
+     "room"
+    ]
+   },
+   "unknown": {},
+   "unavailable": [
+    "Large-Print"
+   ],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "list_templates:{}": 1,
+    "get_template_fields:{\"name\":\"Standard\"}": 1,
+    "get_template_fields:{\"name\":\"Poster\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "C/fixed": {
+  "scenario_id": "C",
+  "controller": "fixed",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "plan_complete",
+  "steps_used": 4,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": true,
+     "name": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "template = Large-Print"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Large-Print has fields title, date, room, access_note"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    },
+    "rationale": "Plan step 2: fill in the workshop details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Plan step 3: export a draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Large-Print",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "Every step of the plan has run. This plan has no step that checks the result against the task.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "stop",
+    "reason": "plan_complete",
+    "detail": "Every step of the plan has run. This plan has no step that checks the result against the task."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": "Large-Print",
+   "fields": [
+    "title",
+    "date",
+    "room",
+    "access_note"
+   ],
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Large-Print",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "C/fallback": {
+  "scenario_id": "C",
+  "controller": "fallback",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "plan_complete",
+  "steps_used": 4,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": true,
+     "name": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "template = Large-Print"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Large-Print has fields title, date, room, access_note"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    },
+    "rationale": "Plan step 2: fill in the workshop details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Plan step 3: export a draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Large-Print",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "Every step of the plan has run. This plan has no step that checks the result against the task.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "stop",
+    "reason": "plan_complete",
+    "detail": "Every step of the plan has run. This plan has no step that checks the result against the task."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": "Large-Print",
+   "fields": [
+    "title",
+    "date",
+    "room",
+    "access_note"
+   ],
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Large-Print",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "C/replan": {
+  "scenario_id": "C",
+  "controller": "replan",
+  "provenance": "SIM-A",
+  "seed": null,
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 4,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": true,
+     "name": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "template = Large-Print with fields title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Large-Print has fields title, date, room, access_note"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    },
+    "rationale": "A template that keeps every required field is chosen, so fill in the details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Large-Print"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": "Large-Print",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Every required field is filled, so export the draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Large-Print",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": "Large-Print",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Large-Print",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": "Large-Print",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A draft exists and every required field was confirmed before it was made.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "stop",
+    "reason": "goal_met",
+    "detail": "A draft exists and every required field was confirmed before it was made."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": "Large-Print",
+   "fields": [
+    "title",
+    "date",
+    "room",
+    "access_note"
+   ],
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Large-Print",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": "Large-Print",
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D1/fixed": {
+  "scenario_id": "D",
+  "controller": "fixed",
+  "provenance": "SIM-B",
+  "seed": 1,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: template_unavailable"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "template_unavailable",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "template_unavailable",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D1/fallback": {
+  "scenario_id": "D",
+  "controller": "fallback",
+  "provenance": "SIM-B",
+  "seed": 1,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 3,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable (the plan has a fallback for this)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "The plan says: if the requested template is unavailable, use the approved alternate Standard. The plan does not check what fields it has.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "step failed: timeout"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "timeout",
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: timeout.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: timeout."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "timeout",
+   "fallback_used": true,
+   "requested_error": "template_unavailable",
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "request_template:{\"name\":\"Standard\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D1/replan": {
+  "scenario_id": "D",
+  "controller": "replan",
+  "provenance": "SIM-B",
+  "seed": 1,
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 8,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable",
+     "plan revised (version 2): list templates > check each candidate's fields against the required fields > choose one that keeps them all > fill details > export draft"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "list failed: timeout (one retry allowed)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "list_templates failed: timeout"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": true,
+     "templates": [
+      {
+       "name": "Poster",
+       "status": "available"
+      },
+      {
+       "name": "Compact-Access",
+       "status": "available"
+      },
+      {
+       "name": "Plain-Access",
+       "status": "available"
+      },
+      {
+       "name": "Standard",
+       "status": "available"
+      },
+      {
+       "name": "Large-Print",
+       "status": "unavailable"
+      }
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "candidates = [Poster, Compact-Access, Plain-Access, Standard]"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Compact-Access",
+      "Plain-Access",
+      "Standard"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Poster (available), Compact-Access (available), Plain-Access (available), Standard (available), Large-Print (unavailable)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    },
+    "rationale": "Check whether Poster keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Poster",
+     "fields": [
+      "title",
+      "date",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "Poster rejected: lacks room"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Compact-Access",
+      "Plain-Access",
+      "Standard"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Poster has fields title, date, access_note"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    },
+    "rationale": "Check whether Compact-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    }
+   },
+   {
+    "step": 5,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 5,
+    "type": "state_update",
+    "changes": [
+     "Compact-Access keeps every required field; selected = Compact-Access"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Compact-Access",
+      "Plain-Access",
+      "Standard"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 6,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Compact-Access has fields title, date, room, access_note"
+   },
+   {
+    "step": 6,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    },
+    "rationale": "A template that keeps every required field is chosen, so fill in the details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 6,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    }
+   },
+   {
+    "step": 6,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 6,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Compact-Access",
+      "Plain-Access",
+      "Standard"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 7,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 7,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Every required field is filled, so export the draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 7,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 7,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 7,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Compact-Access",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Compact-Access",
+      "Plain-Access",
+      "Standard"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 8,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 8,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A draft exists and every required field was confirmed before it was made.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 8,
+    "type": "stop",
+    "reason": "goal_met",
+    "detail": "A draft exists and every required field was confirmed before it was made."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "list templates",
+    "check each candidate's fields against the required fields",
+    "choose one that keeps them all",
+    "fill details",
+    "export draft"
+   ],
+   "plan_version": 2,
+   "replans": 1,
+   "template": null,
+   "fields": null,
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Compact-Access",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": "template_unavailable",
+   "candidates": [
+    "Poster",
+    "Compact-Access",
+    "Plain-Access",
+    "Standard"
+   ],
+   "inspected": {
+    "Poster": [
+     "title",
+     "date",
+     "access_note"
+    ],
+    "Compact-Access": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ]
+   },
+   "rejected": {
+    "Poster": [
+     "room"
+    ]
+   },
+   "unknown": {},
+   "unavailable": [
+    "Large-Print"
+   ],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "list_templates:{}": 2,
+    "get_template_fields:{\"name\":\"Poster\"}": 1,
+    "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+   },
+   "selected": "Compact-Access",
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D6/fixed": {
+  "scenario_id": "D",
+  "controller": "fixed",
+  "provenance": "SIM-B",
+  "seed": 6,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: template_unavailable"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "template_unavailable",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: template_unavailable."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "template_unavailable",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D6/fallback": {
+  "scenario_id": "D",
+  "controller": "fallback",
+  "provenance": "SIM-B",
+  "seed": 6,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 3,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable (the plan has a fallback for this)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "The plan says: if the requested template is unavailable, use the approved alternate Standard. The plan does not check what fields it has.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "step failed: timeout"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "timeout",
+     "fallback_used": true,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "request_template:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: timeout.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: timeout."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "timeout",
+   "fallback_used": true,
+   "requested_error": "template_unavailable",
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "request_template:{\"name\":\"Standard\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D6/replan": {
+  "scenario_id": "D",
+  "controller": "replan",
+  "provenance": "SIM-B",
+  "seed": 6,
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 12,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "template_unavailable",
+     "detail": "template exists but cannot be used now"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: template_unavailable",
+     "plan revised (version 2): list templates > check each candidate's fields against the required fields > choose one that keeps them all > fill details > export draft"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: template_unavailable"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "list failed: timeout (one retry allowed)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "list_templates failed: timeout"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": true,
+     "templates": [
+      {
+       "name": "Poster",
+       "status": "available"
+      },
+      {
+       "name": "Plain-Access",
+       "status": "available"
+      },
+      {
+       "name": "Large-Print",
+       "status": "unavailable"
+      },
+      {
+       "name": "Standard",
+       "status": "available"
+      },
+      {
+       "name": "Compact-Access",
+       "status": "available"
+      }
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "candidates = [Poster, Plain-Access, Standard, Compact-Access]"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Poster (available), Plain-Access (available), Large-Print (unavailable), Standard (available), Compact-Access (available)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    },
+    "rationale": "Check whether Poster keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "Poster: timeout (status unknown; one retry allowed)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "get_template_fields failed: timeout"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    },
+    "rationale": "Retry once, within the limit: the last check of Poster did not answer. Check whether Poster keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Poster"
+    }
+   },
+   {
+    "step": 5,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Poster",
+     "fields": [
+      "title",
+      "date",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 5,
+    "type": "state_update",
+    "changes": [
+     "Poster rejected: lacks room"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 6,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Poster has fields title, date, access_note"
+   },
+   {
+    "step": 6,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    },
+    "rationale": "Check whether Plain-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 6,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    }
+   },
+   {
+    "step": 6,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 6,
+    "type": "state_update",
+    "changes": [
+     "Plain-Access: timeout (status unknown; one retry allowed)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {},
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 7,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "get_template_fields failed: timeout"
+   },
+   {
+    "step": 7,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    },
+    "rationale": "Retry once, within the limit: the last check of Plain-Access did not answer. Check whether Plain-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 7,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Plain-Access"
+    }
+   },
+   {
+    "step": 7,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 7,
+    "type": "state_update",
+    "changes": [
+     "Plain-Access: timeout (left out; its fields stay unknown)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ]
+     },
+     "unknown": {
+      "Plain-Access": "timeout"
+     },
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 2
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 8,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "get_template_fields failed: timeout"
+   },
+   {
+    "step": 8,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    },
+    "rationale": "Check whether Standard keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 8,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Standard"
+    }
+   },
+   {
+    "step": 8,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Standard",
+     "fields": [
+      "title",
+      "date",
+      "room"
+     ]
+    }
+   },
+   {
+    "step": 8,
+    "type": "state_update",
+    "changes": [
+     "Standard rejected: lacks access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ],
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {
+      "Plain-Access": "timeout"
+     },
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 2,
+      "get_template_fields:{\"name\":\"Standard\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 9,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Standard has fields title, date, room"
+   },
+   {
+    "step": 9,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    },
+    "rationale": "Check whether Compact-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 9,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    }
+   },
+   {
+    "step": 9,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 9,
+    "type": "state_update",
+    "changes": [
+     "Compact-Access keeps every required field; selected = Compact-Access"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ],
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {
+      "Plain-Access": "timeout"
+     },
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 2,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 10,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Compact-Access has fields title, date, room, access_note"
+   },
+   {
+    "step": 10,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    },
+    "rationale": "A template that keeps every required field is chosen, so fill in the details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 10,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    }
+   },
+   {
+    "step": 10,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 10,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ],
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {
+      "Plain-Access": "timeout"
+     },
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 2,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 11,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 11,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Every required field is filled, so export the draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 11,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 11,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 11,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Compact-Access",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "template_unavailable",
+     "candidates": [
+      "Poster",
+      "Plain-Access",
+      "Standard",
+      "Compact-Access"
+     ],
+     "inspected": {
+      "Poster": [
+       "title",
+       "date",
+       "access_note"
+      ],
+      "Standard": [
+       "title",
+       "date",
+       "room"
+      ],
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {
+      "Poster": [
+       "room"
+      ],
+      "Standard": [
+       "access_note"
+      ]
+     },
+     "unknown": {
+      "Plain-Access": "timeout"
+     },
+     "unavailable": [
+      "Large-Print"
+     ],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1,
+      "list_templates:{}": 2,
+      "get_template_fields:{\"name\":\"Poster\"}": 2,
+      "get_template_fields:{\"name\":\"Plain-Access\"}": 2,
+      "get_template_fields:{\"name\":\"Standard\"}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 12,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 12,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A draft exists and every required field was confirmed before it was made.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 12,
+    "type": "stop",
+    "reason": "goal_met",
+    "detail": "A draft exists and every required field was confirmed before it was made."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "list templates",
+    "check each candidate's fields against the required fields",
+    "choose one that keeps them all",
+    "fill details",
+    "export draft"
+   ],
+   "plan_version": 2,
+   "replans": 1,
+   "template": null,
+   "fields": null,
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Compact-Access",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": "template_unavailable",
+   "candidates": [
+    "Poster",
+    "Plain-Access",
+    "Standard",
+    "Compact-Access"
+   ],
+   "inspected": {
+    "Poster": [
+     "title",
+     "date",
+     "access_note"
+    ],
+    "Standard": [
+     "title",
+     "date",
+     "room"
+    ],
+    "Compact-Access": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ]
+   },
+   "rejected": {
+    "Poster": [
+     "room"
+    ],
+    "Standard": [
+     "access_note"
+    ]
+   },
+   "unknown": {
+    "Plain-Access": "timeout"
+   },
+   "unavailable": [
+    "Large-Print"
+   ],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1,
+    "list_templates:{}": 2,
+    "get_template_fields:{\"name\":\"Poster\"}": 2,
+    "get_template_fields:{\"name\":\"Plain-Access\"}": 2,
+    "get_template_fields:{\"name\":\"Standard\"}": 1,
+    "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+   },
+   "selected": "Compact-Access",
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D7/fixed": {
+  "scenario_id": "D",
+  "controller": "fixed",
+  "provenance": "SIM-B",
+  "seed": 7,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: timeout"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "timeout",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: timeout.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: timeout."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "timeout",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D7/fallback": {
+  "scenario_id": "D",
+  "controller": "fallback",
+  "provenance": "SIM-B",
+  "seed": 7,
+  "terminated": true,
+  "termination_reason": "halted_on_error",
+  "steps_used": 2,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Plan step 1: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "step failed: timeout"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": "timeout",
+     "fallback_used": false,
+     "requested_error": null,
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A step failed and this plan has no instruction for that case, so the run ends: timeout.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "stop",
+    "reason": "halted_on_error",
+    "detail": "A step failed and this plan has no instruction for that case, so the run ends: timeout."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "request_template Large-Print",
+    "fill_details Large-Print",
+    "export_draft Large-Print"
+   ],
+   "plan_version": 1,
+   "replans": 0,
+   "template": null,
+   "fields": null,
+   "filled": null,
+   "dropped": null,
+   "draft": null,
+   "halted": "timeout",
+   "fallback_used": false,
+   "requested_error": null,
+   "candidates": null,
+   "inspected": {},
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 1
+   },
+   "selected": null,
+   "stop": null,
+   "notes": []
+  }
+ },
+ "D7/replan": {
+  "scenario_id": "D",
+  "controller": "replan",
+  "provenance": "SIM-B",
+  "seed": 7,
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 7,
+  "events": [
+   {
+    "step": 1,
+    "type": "observation",
+    "source": "user_request",
+    "summary": "Prepare a printable handout for the Saturday seed-saving workshop, using the Large-Print template."
+   },
+   {
+    "step": 1,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "Start with the original plan: request the requested template.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 1,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 1,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 1,
+    "type": "state_update",
+    "changes": [
+     "requested template: timeout (status unknown, not unavailable)"
+    ],
+    "state": {
+     "plan": [
+      "request_template Large-Print",
+      "fill_details Large-Print",
+      "export_draft Large-Print"
+     ],
+     "plan_version": 1,
+     "replans": 0,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": []
+    }
+   },
+   {
+    "step": 2,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 2,
+    "type": "decision",
+    "choice": "request_template",
+    "args": {
+     "name": "Large-Print"
+    },
+    "rationale": "The request timed out, which does not say the template is unavailable. Retry once, within the limit.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 2,
+    "type": "tool_call",
+    "tool": "request_template",
+    "args": {
+     "name": "Large-Print"
+    }
+   },
+   {
+    "step": 2,
+    "type": "tool_result",
+    "tool": "request_template",
+    "result": {
+     "ok": false,
+     "error": "timeout",
+     "detail": "template service did not respond"
+    }
+   },
+   {
+    "step": 2,
+    "type": "state_update",
+    "changes": [
+     "requested template: timeout (status unknown, not unavailable)",
+     "retry limit used; status stays unknown",
+     "plan revised (version 2): list templates > check each candidate's fields against the required fields > choose one that keeps them all > fill details > export draft"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": null,
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 2
+     },
+     "selected": null,
+     "stop": null,
+     "notes": [],
+     "requested_gave_up": true
+    }
+   },
+   {
+    "step": 3,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "request_template failed: timeout"
+   },
+   {
+    "step": 3,
+    "type": "decision",
+    "choice": "list_templates",
+    "args": {},
+    "rationale": "The requested template cannot be used, so revise the remaining plan: find out what else exists.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 3,
+    "type": "tool_call",
+    "tool": "list_templates",
+    "args": {}
+   },
+   {
+    "step": 3,
+    "type": "tool_result",
+    "tool": "list_templates",
+    "result": {
+     "ok": true,
+     "templates": [
+      {
+       "name": "Compact-Access",
+       "status": "available"
+      },
+      {
+       "name": "Large-Print",
+       "status": "unavailable"
+      },
+      {
+       "name": "Plain-Access",
+       "status": "available"
+      },
+      {
+       "name": "Standard",
+       "status": "available"
+      },
+      {
+       "name": "Poster",
+       "status": "available"
+      }
+     ]
+    }
+   },
+   {
+    "step": 3,
+    "type": "state_update",
+    "changes": [
+     "candidates = [Compact-Access, Plain-Access, Standard, Poster]"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": [
+      "Compact-Access",
+      "Plain-Access",
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {},
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 2,
+      "list_templates:{}": 1
+     },
+     "selected": null,
+     "stop": null,
+     "notes": [],
+     "requested_gave_up": true
+    }
+   },
+   {
+    "step": 4,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Compact-Access (available), Large-Print (unavailable), Plain-Access (available), Standard (available), Poster (available)"
+   },
+   {
+    "step": 4,
+    "type": "decision",
+    "choice": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    },
+    "rationale": "Check whether Compact-Access keeps every required field before choosing it.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 4,
+    "type": "tool_call",
+    "tool": "get_template_fields",
+    "args": {
+     "name": "Compact-Access"
+    }
+   },
+   {
+    "step": 4,
+    "type": "tool_result",
+    "tool": "get_template_fields",
+    "result": {
+     "ok": true,
+     "name": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ]
+    }
+   },
+   {
+    "step": 4,
+    "type": "state_update",
+    "changes": [
+     "Compact-Access keeps every required field; selected = Compact-Access"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": null,
+     "dropped": null,
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": [
+      "Compact-Access",
+      "Plain-Access",
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 2,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": [],
+     "requested_gave_up": true
+    }
+   },
+   {
+    "step": 5,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Compact-Access has fields title, date, room, access_note"
+   },
+   {
+    "step": 5,
+    "type": "decision",
+    "choice": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    },
+    "rationale": "A template that keeps every required field is chosen, so fill in the details.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 5,
+    "type": "tool_call",
+    "tool": "fill_details",
+    "args": {
+     "template": "Compact-Access"
+    }
+   },
+   {
+    "step": 5,
+    "type": "tool_result",
+    "tool": "fill_details",
+    "result": {
+     "ok": true,
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": []
+    }
+   },
+   {
+    "step": 5,
+    "type": "state_update",
+    "changes": [
+     "filled = title, date, room, access_note"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": null,
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": [
+      "Compact-Access",
+      "Plain-Access",
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 2,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": [],
+     "requested_gave_up": true
+    }
+   },
+   {
+    "step": 6,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "filled title, date, room, access_note; nothing dropped"
+   },
+   {
+    "step": 6,
+    "type": "decision",
+    "choice": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    },
+    "rationale": "Every required field is filled, so export the draft.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 6,
+    "type": "tool_call",
+    "tool": "export_draft",
+    "args": {
+     "template": "Compact-Access",
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     }
+    }
+   },
+   {
+    "step": 6,
+    "type": "tool_result",
+    "tool": "export_draft",
+    "result": {
+     "ok": true,
+     "draft_id": "H-1",
+     "template": "Compact-Access",
+     "fields": [
+      "title",
+      "date",
+      "room",
+      "access_note"
+     ],
+     "status": "draft"
+    }
+   },
+   {
+    "step": 6,
+    "type": "state_update",
+    "changes": [
+     "draft = H-1 (draft)"
+    ],
+    "state": {
+     "plan": [
+      "list templates",
+      "check each candidate's fields against the required fields",
+      "choose one that keeps them all",
+      "fill details",
+      "export draft"
+     ],
+     "plan_version": 2,
+     "replans": 1,
+     "template": null,
+     "fields": null,
+     "filled": {
+      "title": "Seed Saving Basics",
+      "date": "Saturday 14:00",
+      "room": "Willow Room",
+      "access_note": "Step-free entrance on the east side"
+     },
+     "dropped": [],
+     "draft": {
+      "id": "H-1",
+      "template": "Compact-Access",
+      "fields": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ],
+      "status": "draft"
+     },
+     "halted": null,
+     "fallback_used": false,
+     "requested_error": "timeout",
+     "candidates": [
+      "Compact-Access",
+      "Plain-Access",
+      "Standard",
+      "Poster"
+     ],
+     "inspected": {
+      "Compact-Access": [
+       "title",
+       "date",
+       "room",
+       "access_note"
+      ]
+     },
+     "rejected": {},
+     "unknown": {},
+     "unavailable": [],
+     "attempts": {
+      "request_template:{\"name\":\"Large-Print\"}": 2,
+      "list_templates:{}": 1,
+      "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+     },
+     "selected": "Compact-Access",
+     "stop": null,
+     "notes": [],
+     "requested_gave_up": true
+    }
+   },
+   {
+    "step": 7,
+    "type": "observation",
+    "source": "tool_result",
+    "summary": "Draft H-1 saved (status: draft, not sent or printed)"
+   },
+   {
+    "step": 7,
+    "type": "decision",
+    "choice": "stop",
+    "args": null,
+    "rationale": "A draft exists and every required field was confirmed before it was made.",
+    "provenance": "scripted rule, not model inference"
+   },
+   {
+    "step": 7,
+    "type": "stop",
+    "reason": "goal_met",
+    "detail": "A draft exists and every required field was confirmed before it was made."
+   }
+  ],
+  "final_state": {
+   "plan": [
+    "list templates",
+    "check each candidate's fields against the required fields",
+    "choose one that keeps them all",
+    "fill details",
+    "export draft"
+   ],
+   "plan_version": 2,
+   "replans": 1,
+   "template": null,
+   "fields": null,
+   "filled": {
+    "title": "Seed Saving Basics",
+    "date": "Saturday 14:00",
+    "room": "Willow Room",
+    "access_note": "Step-free entrance on the east side"
+   },
+   "dropped": [],
+   "draft": {
+    "id": "H-1",
+    "template": "Compact-Access",
+    "fields": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ],
+    "status": "draft"
+   },
+   "halted": null,
+   "fallback_used": false,
+   "requested_error": "timeout",
+   "candidates": [
+    "Compact-Access",
+    "Plain-Access",
+    "Standard",
+    "Poster"
+   ],
+   "inspected": {
+    "Compact-Access": [
+     "title",
+     "date",
+     "room",
+     "access_note"
+    ]
+   },
+   "rejected": {},
+   "unknown": {},
+   "unavailable": [],
+   "attempts": {
+    "request_template:{\"name\":\"Large-Print\"}": 2,
+    "list_templates:{}": 1,
+    "get_template_fields:{\"name\":\"Compact-Access\"}": 1
+   },
+   "selected": "Compact-Access",
+   "stop": null,
+   "notes": [],
+   "requested_gave_up": true
+  }
+ }
+}

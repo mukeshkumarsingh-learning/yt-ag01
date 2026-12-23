@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L01 - Classify six systems and explain your reasoning</title>
+<style>
+  :root { --ink:#1d2733; --muted:#4a5868; --line:#c9d2dc; --accent:#1f6f8b; --bg:#ffffff; --soft:#f3f6f9; --warn:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  .banner { background:#fff6e0; border:1px solid #e3c677; color:var(--warn); padding:10px 12px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; background:var(--soft); }
+  .card .tag { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:10px 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; padding:4px 0; }
+  button, select { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #0b5cad; outline-offset:2px; }
+  .fb { border-left:4px solid var(--accent); padding:8px 12px; background:#eef6fa; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .small { font-size:.9rem; color:var(--muted); }
+  textarea { width:100%; min-height:5.5em; font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; }
+  .defs { border:1px solid var(--line); border-radius:8px; padding:4px 14px; background:var(--soft); }
+  .need { color:var(--muted); font-size:.9rem; min-height:1.4em; }
+  .tag2 { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>L01 &middot; Classify six systems and explain your reasoning</h1>
+  <p class="banner" role="note"><strong>Descriptions of fictional systems &mdash; no model runs here and nothing is executed.</strong> There is no score. Your answers and your writing stay in this page; nothing is saved or sent.</p>
+  <p>Course: AI Agents Explained &middot; Anchor lesson: Lesson 5 &middot; About 30 minutes &middot; No internet needed.</p>
+</header>
+<main id="main">
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How this works</h2>
+    <p>For each of six fictional systems you will read five facts, choose what you think the system is, say whether it counts as an agent under two different definitions, and <strong>explain your reasoning in your own words</strong>. Then you see a reference reading and the reasons for it. People use the word &ldquo;agent&rdquo; in more than one way, so some systems have more than one defensible answer. Your explanation is what matters most.</p>
+    <div class="defs">
+      <p><strong>Two usages of &ldquo;agent&rdquo; used in this exercise.</strong> They are teaching summaries, not quotations.</p>
+      <ul id="defs"></ul>
+    </div>
+  </section>
+  <section aria-labelledby="sys-h" id="work" aria-live="off">
+    <h2 id="sys-h" tabindex="-1">System</h2>
+    <p class="small" id="progress"></p>
+    <div id="sysbox"></div>
+  </section>
+  <section id="summary" hidden aria-labelledby="sum-h">
+    <h2 id="sum-h" tabindex="-1">Your six readings next to the reference readings</h2>
+    <p class="small">This is a comparison, not a result. Where the readings differ, reread that system's note.</p>
+    <div style="overflow-x:auto"><table id="sumtable"><caption class="small">Structure, then &ldquo;agent?&rdquo; under the broad and narrow usages. &ldquo;Either&rdquo; means both answers are defensible.</caption><thead></thead><tbody></tbody></table></div>
+    <h3>Think it through</h3>
+    <ol>
+      <li>Which two systems have the same structure but differ in what chooses the next step? What changes when the chooser changes, and what stays the same?</li>
+      <li>Compare how much each system can choose with how much it can change outside itself (the last two columns). Which system chooses least but can change the most? What does that suggest about judging a system by how autonomous it sounds?</li>
+      <li>Which system would you leave exactly as it is, even though a more flexible design is possible? Why?</li>
+      <li>Write your own one-sentence definition of &ldquo;agent&rdquo;. Which of the six systems does it include? Does that match what you would want it to say?</li>
+    </ol>
+    <p class="small">The two columns of this table describe what each system can choose and change. They are a teaching description, not a standard autonomy scale.</p>
+    <p><button id="restart" type="button">Start again</button></p>
+  </section>
+</main>
+<footer class="small">
+  <p>AI Agents Explained &middot; L01 &middot; Mukesh Kumar Singh &middot; All names and data are fictional. Licence: see LICENSING.md in the course repository.</p>
+</footer>
+<script src="l01.js"></script>
+<script src="systems.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.L01Logic, D = window.L01_DATA;
+  var answers = {}, cur = 0;
+  var box = document.getElementById('sysbox');
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text; return n;
+  }
+  var defs = document.getElementById('defs');
+  defs.appendChild(el('li', {}, D.definitions.broad));
+  defs.appendChild(el('li', {}, D.definitions.narrow));
+  var ynu = [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']];
+  var YN_LABEL = { yes: 'Yes', no: 'No', unsure: 'Not sure', either: 'Either (both defensible)' };
+  var MISS_TEXT = { structure: 'choose a structure', broad: 'answer the broad usage', narrow: 'answer the narrow usage',
+    facts: 'tick at least one fact you relied on', explanation: 'write your explanation (a sentence or two)' };
+
+  function radios(legend, name, items, idPrefix) {
+    var fs = el('fieldset'); fs.appendChild(el('legend', {}, legend));
+    items.forEach(function (it, k) {
+      var lab = el('label'); var r = el('input', { type: 'radio', name: name, value: it[0], id: idPrefix + k });
+      lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + it[1])); fs.appendChild(lab);
+    });
+    return fs;
+  }
+
+  function showSystem() {
+    var s = D.systems[cur];
+    box.textContent = '';
+    var h = document.getElementById('sys-h');
+    h.textContent = 'System ' + (cur + 1) + ': ' + s.name;
+    document.getElementById('progress').textContent = 'System ' + (cur + 1) + ' of ' + D.systems.length + ' \u00b7 ' + s.place + ' (fictional)';
+    box.appendChild(el('p', {}, s.intro));
+    var tbl = el('table'); tbl.appendChild(el('caption', { class: 'small' }, 'Five facts about ' + s.name));
+    var th = el('thead'), trh = el('tr');
+    ['Question to ask', 'Fact', 'I relied on this'].forEach(function (t) { trh.appendChild(el('th', { scope: 'col' }, t)); });
+    th.appendChild(trh); tbl.appendChild(th);
+    var tb = el('tbody');
+    s.facts.forEach(function (f) {
+      var tr = el('tr'); tr.appendChild(el('th', { scope: 'row' }, f.topic)); tr.appendChild(el('td', {}, f.text));
+      var td = el('td'); var lab = el('label', { for: 'fact-' + f.id });
+      var cb = el('input', { type: 'checkbox', id: 'fact-' + f.id, value: f.id, name: 'fact' });
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(' Used'));
+      lab.setAttribute('aria-label', 'I relied on this fact: ' + f.topic);
+      td.appendChild(lab); tr.appendChild(td); tb.appendChild(tr);
+    });
+    tbl.appendChild(tb); box.appendChild(tbl);
+
+    var form = el('div');
+    form.appendChild(radios('What is the structure of this system? (your reading)', 'structure',
+      D.categories.map(function (c) { return [c.id, c.label]; }), 'st'));
+    form.appendChild(radios('Is it an agent under the BROAD usage?', 'broad', ynu, 'br'));
+    form.appendChild(radios('Is it an agent under the NARROW usage?', 'narrow', ynu, 'nr'));
+    var ex = el('div'); ex.appendChild(el('label', { for: 'expl' }, 'Explain your reasoning in a sentence or two, in your own words. Name the facts that mattered to you.'));
+    var ta = el('textarea', { id: 'expl', rows: '4' }); ex.appendChild(ta); form.appendChild(ex);
+    var need = el('p', { class: 'need', role: 'status', 'aria-live': 'polite' });
+    var btn = el('button', { type: 'button', class: 'primary', disabled: 'disabled' }, 'Show feedback');
+    form.appendChild(need); form.appendChild(btn); box.appendChild(form);
+    var out = el('div', { id: 'fbbox' }); box.appendChild(out);
+
+    function read() {
+      var q = function (n) { var c = form.querySelector('input[name=' + n + ']:checked'); return c ? c.value : null; };
+      return { structure: q('structure'), broad: q('broad'), narrow: q('narrow'),
+        facts: [].slice.call(box.querySelectorAll('input[name=fact]:checked')).map(function (c) { return c.value; }),
+        explanation: ta.value };
+    }
+    function refresh() {
+      var m = L.missing(s, D, read());
+      if (m.length === 0) { btn.removeAttribute('disabled'); need.textContent = 'Ready: you can show the feedback.'; }
+      else { btn.setAttribute('disabled', 'disabled'); need.textContent = 'Still to do: ' + m.map(function (k) { return MISS_TEXT[k]; }).join('; ') + '.'; }
+    }
+    form.addEventListener('change', refresh); form.addEventListener('input', refresh); refresh();
+    btn.addEventListener('click', function () {
+      var a = read(); if (!L.isComplete(s, D, a)) return;
+      answers[s.id] = a;
+      var fb = L.buildFeedback(s, D, a);
+      renderFeedback(out, s, fb);
+      btn.setAttribute('disabled', 'disabled');
+      [].slice.call(box.querySelectorAll('input, textarea')).forEach(function (n) { n.setAttribute('disabled', 'disabled'); });
+      var last = cur === D.systems.length - 1;
+      var nb = el('button', { type: 'button', class: 'primary' }, last ? 'See all six side by side' : 'Next system');
+      nb.addEventListener('click', function () { if (last) showSummary(); else { cur++; showSystem(); document.getElementById('sys-h').focus(); } });
+      out.appendChild(nb);
+      out.firstChild.setAttribute('tabindex', '-1'); out.firstChild.focus();
+    });
+  }
+
+  function fbPara(title, head, note, extra) {
+    var d = el('div', { class: 'fb' });
+    d.appendChild(el('strong', {}, title));
+    d.appendChild(document.createElement('br'));
+    d.appendChild(document.createTextNode(head + ' '));
+    if (extra) { d.appendChild(el('span', {}, extra + ' ')); }
+    d.appendChild(document.createTextNode(note));
+    return d;
+  }
+
+  function renderFeedback(out, s, fb) {
+    var wrap = el('div', { role: 'region', 'aria-label': 'Feedback for ' + s.name });
+    wrap.appendChild(el('h3', {}, 'Feedback on ' + s.name));
+    wrap.appendChild(fbPara('Structure', fb.structure.head, fb.structure.note,
+      'You chose: ' + fb.structure.yours + '. Reference reading: ' + fb.structure.reference + '.'));
+    wrap.appendChild(fbPara('Agent under the broad usage?', fb.broad.head, fb.broad.note,
+      'You answered: ' + YN_LABEL[fb.broad.yours] + '. Reference reading: ' + YN_LABEL[fb.broad.reference] + '.'));
+    wrap.appendChild(fbPara('Agent under the narrow usage?', fb.narrow.head, fb.narrow.note,
+      'You answered: ' + YN_LABEL[fb.narrow.yours] + '. Reference reading: ' + YN_LABEL[fb.narrow.reference] + '.'));
+    var f = el('div', { class: 'fb' }); f.appendChild(el('strong', {}, 'Facts'));
+    var ul = el('ul');
+    fb.factsYouUsed.forEach(function (x) { ul.appendChild(el('li', {}, 'You relied on: ' + x.topic + '.')); });
+    fb.factsAlsoUsedByReference.forEach(function (x) { ul.appendChild(el('li', {}, 'The reference reading also leans on: ' + x.topic + '. Reread that fact and see whether it changes your view.')); });
+    f.appendChild(ul); wrap.appendChild(f);
+    var y = el('div', { class: 'fb' }); y.appendChild(el('strong', {}, 'Compare explanations'));
+    y.appendChild(el('p', {}, 'Yours: ' + fb.yourExplanation));
+    y.appendChild(el('p', {}, 'One possible explanation: ' + fb.sampleExplanation));
+    y.appendChild(el('p', { class: 'small' }, 'Yours does not need to match. Look for whether it names facts and says why they matter.'));
+    wrap.appendChild(y);
+    var c = el('div', { class: 'fb' }); c.appendChild(el('strong', {}, 'What would change the reading'));
+    var cu = el('ul'); fb.whatWouldChange.forEach(function (t) { cu.appendChild(el('li', {}, t)); }); c.appendChild(cu);
+    wrap.appendChild(c);
+    out.appendChild(wrap);
+  }
+
+  function showSummary() {
+    document.getElementById('work').hidden = true;
+    var sec = document.getElementById('summary'); sec.hidden = false;
+    var thead = sec.querySelector('thead'), tb = sec.querySelector('tbody');
+    thead.textContent = tb.textContent = '';
+    var trh = el('tr');
+    ['System', 'Structure: yours', 'Structure: reference', 'Broad: yours / reference', 'Narrow: yours / reference', 'What it can choose', 'What it can change outside itself']
+      .forEach(function (t) { trh.appendChild(el('th', { scope: 'col' }, t)); });
+    thead.appendChild(trh);
+    L.summaryRows(D, answers).forEach(function (r) {
+      var tr = el('tr'); tr.appendChild(el('th', { scope: 'row' }, r.id + ' ' + r.name));
+      [r.yourStructure, r.refStructure, (YN_LABEL[r.yourBroad] || '') + ' / ' + YN_LABEL[r.refBroad],
+        (YN_LABEL[r.yourNarrow] || '') + ' / ' + YN_LABEL[r.refNarrow], r.nextStep, r.outside]
+        .forEach(function (t) { tr.appendChild(el('td', {}, t)); });
+      tb.appendChild(tr);
+    });
+    document.getElementById('sum-h').focus();
+  }
+
+  document.getElementById('restart').addEventListener('click', function () {
+    answers = {}; cur = 0;
+    document.getElementById('summary').hidden = true; document.getElementById('work').hidden = false;
+    showSystem(); document.getElementById('sys-h').focus();
+  });
+  showSystem();
+})();
+</script>
+</body>
+</html>

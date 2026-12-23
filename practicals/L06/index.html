@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L06 - Bounded retries and duplicate effects</title>
+<style>
+  :root { --ink:#1d2733; --muted:#4a5868; --line:#c9d2dc; --accent:#1f6f8b; --bg:#ffffff; --soft:#f3f6f9; --warn:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  .banner { background:#fff6e0; border:1px solid #e3c677; color:var(--warn); padding:10px 12px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; background:var(--soft); }
+  .card .tag { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:10px 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; padding:4px 0; }
+  button, select { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #0b5cad; outline-offset:2px; }
+  .fb { border-left:4px solid var(--accent); padding:8px 12px; background:#eef6fa; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .small { font-size:.9rem; color:var(--muted); }
+  textarea, input[type=number] { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  textarea { width:100%; min-height:5em; }
+  .need { color:var(--muted); font-size:.9rem; min-height:1.4em; }
+  details { margin:8px 0; } summary { cursor:pointer; padding:4px 0; }
+  ol.log { padding-left:1.4em; } ol.log li { margin:4px 0; }
+  .st { font-weight:600; }
+pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}table{max-width:100%;table-layout:fixed}td,th{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <h1>L06 &middot; Bounded retries and duplicate effects</h1>
+  <p class="banner" role="note"><strong>Illustrative scripted simulation (SIM-A, with a seeded SIM-B section), not live AI inference and not a real service.</strong> Every reply is produced by a fixed rule written for this lesson, and the error names are our own teaching convention. Nothing is bought, sent or delivered. There is no score.</p>
+  <p>Course: AI Agents Explained &middot; Anchor lesson: Lesson 30 &middot; Planning estimate: the six situations are the core; the optional SIM-B section adds time. Not yet timed with learners. &middot; No internet needed.</p>
+</header>
+<main>
+  <section aria-labelledby="task-h">
+    <h2 id="task-h">The setting</h2>
+    <p id="task-text"></p>
+    <p class="small">The assistant here is a script. Each of six situations starts with one request. You predict what comes back, then choose a next step from a short list. After the reveal, the page runs your chosen step on the same simulated list and shows what it left known and unknown.</p>
+  </section>
+  <section aria-labelledby="if-h">
+    <h2 id="if-h">1. The three operations</h2>
+    <div id="interfaces"></div>
+    <p class="small">The task wants one draft line per item. Whether repeating a request changes anything depends on what the operation does and on what the caller actually knows, not on the habit itself.</p>
+  </section>
+  <form id="exercise" aria-labelledby="pr-h" novalidate>
+    <h2 id="pr-h">2. Predict, then choose a next step</h2>
+    <p>For each situation, choose what you expect back, then the next step you would take. Any answer is fine, including &ldquo;Not sure&rdquo;. The reveal may show a reply different from your prediction, and a different reply could change the step you would take.</p>
+    <div id="cases"></div>
+    <p class="need" id="need" role="status" aria-live="polite"></p>
+    <p><button type="button" class="primary" id="reveal" disabled>Reveal what happened</button></p>
+  </form>
+  <section id="results" hidden aria-labelledby="res-h">
+    <h2 id="res-h" tabindex="-1">3. What the simulation returned</h2>
+    <div id="cards"></div>
+  </section>
+  <section id="think" hidden aria-labelledby="think-h">
+    <h2 id="think-h">4. Think it through</h2>
+    <ol id="reflection"></ol>
+    <label for="notes">Your own notes (they stay in this page; nothing is saved or checked)</label>
+    <textarea id="notes" rows="4"></textarea>
+  </section>
+  <section id="simb" hidden aria-labelledby="simb-h">
+    <h2 id="simb-h">5. Seeded variation (SIM-B)</h2>
+    <p><strong>This is scripted variation, not a failure rate.</strong> A seed fixes which requests lose their acknowledgement, whether the request was applied anyway, and which lookups time out. The probabilities (one half each) are choices made for this lesson. Both policies below face exactly the same scripted events for the chosen seed. Compare what each policy ends up believing with what the list actually holds, one seed at a time. Counting results across seeds would not tell you about any real system. The page shows counts for the single seed you chose and nothing combined.</p>
+    <p><label for="seed">Seed</label> <select id="seed"></select> <button type="button" id="run-seed">Run both policies</button></p>
+    <div id="simb-out"></div>
+  </section>
+  <p><button type="button" id="start-again">Start again</button></p>
+</main>
+<footer class="small"><p>AI Agents Explained &middot; L06 &middot; Modes A and B (scripted) &middot; Mukesh Kumar Singh &middot; All names and data are fictional. Licence: see LICENSING.md in the course repository.</p></footer>
+<script src="l06.js"></script>
+<script src="scenario.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.L06Engine, D = window.L06_DATA;
+  function el(tag, attrs, text) { var n = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (text) n.textContent = text; return n; }
+  function $(id) { return document.getElementById(id); }
+  function fmt(a) { return JSON.stringify(a); }
+  function list(title, items) { var d = el('div'); d.appendChild(el('p', { class: 'st' }, title)); var u = el('ul'); items.forEach(function (x) { u.appendChild(el('li', {}, x)); }); d.appendChild(u); return d; }
+
+  $('task-text').textContent = D.task.text;
+  D.interfaces.forEach(function (f) {
+    var d = el('div', { class: 'card' });
+    d.appendChild(el('h3', {}, f.name + (f.effect === 'write' ? ' (a write)' : ' (a read)')));
+    d.appendChild(el('p', {}, f.summary));
+    var t = el('table'); t.appendChild(el('caption', { class: 'small' }, 'Arguments for ' + f.name));
+    var hr = el('tr'); ['Argument', 'Kind', 'Required', 'Accepted values'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, h)); });
+    var th = el('thead'); th.appendChild(hr); t.appendChild(th); var tb = el('tbody');
+    f.args.forEach(function (a) { var r = el('tr'); [a.name, a.type, a.required ? 'yes' : 'no', a.allowed].forEach(function (c) { r.appendChild(el('td', {}, c)); }); tb.appendChild(r); });
+    t.appendChild(tb); d.appendChild(t); d.appendChild(el('p', { class: 'small' }, 'Returns: ' + f.returns));
+    $('interfaces').appendChild(d);
+  });
+
+  D.cases.forEach(function (c, i) {
+    var wrap = el('div', { class: 'card' });
+    wrap.appendChild(el('h3', {}, 'Situation ' + (i + 1)));
+    (c.notes || []).forEach(function (n) { wrap.appendChild(el('p', {}, n)); });
+    if (c.assistant_view.length) wrap.appendChild(el('p', { class: 'small' }, 'The assistant\u2019s view of the shared list before this request: ' + c.assistant_view.map(function (d) { return d.draft_id + ' (' + d.item_id + ', ' + d.quantity + ')'; }).join('; ') + '.' + (c.id === 'D6' ? ' (This is only what the assistant has seen; a lookup is how it would learn more.)' : '')));
+    else wrap.appendChild(el('p', { class: 'small' }, 'The shared list is empty as far as the assistant knows.'));
+    wrap.appendChild(el('pre', {}, c.call.tool + ' ' + fmt(c.call.args)));
+    var fs = el('fieldset'); fs.appendChild(el('legend', {}, 'What do you expect back from situation ' + (i + 1) + '?'));
+    E.REPLY_OPTIONS.forEach(function (o, k) {
+      var lab = el('label'); lab.appendChild(el('input', { type: 'radio', name: 'reply-' + c.id, value: o, id: 'reply-' + c.id + '-' + k }));
+      lab.appendChild(document.createTextNode(' ' + E.REPLY_TEXT[o])); fs.appendChild(lab);
+    });
+    wrap.appendChild(fs);
+    var fd = el('fieldset'); fd.appendChild(el('legend', {}, 'Assuming your predicted reply, what bounded next step would you consider in situation ' + (i + 1) + '?'));
+    c.decisions.concat([{ key: 'unsure' }]).forEach(function (dd, k) {
+      var text = dd.label || D.decisions[dd.key];
+      var lab = el('label'); lab.appendChild(el('input', { type: 'radio', name: 'decide-' + c.id, value: dd.key, id: 'decide-' + c.id + '-' + k }));
+      lab.appendChild(document.createTextNode(' ' + text)); fd.appendChild(lab);
+    });
+    wrap.appendChild(fd);
+    $('cases').appendChild(wrap);
+  });
+
+  function answers() {
+    var a = {}, missing = [];
+    D.cases.forEach(function (c, i) {
+      var r = document.querySelector('input[name="reply-' + c.id + '"]:checked'), d = document.querySelector('input[name="decide-' + c.id + '"]:checked');
+      a[c.id] = { reply: r ? r.value : null, decide: d ? d.value : null };
+      if (!r) missing.push('the reply for situation ' + (i + 1)); if (!d) missing.push('the next step for situation ' + (i + 1));
+    });
+    return { a: a, missing: missing };
+  }
+  function refresh() {
+    var s = answers();
+    if (!s.missing.length) { $('reveal').removeAttribute('disabled'); $('need').textContent = 'Ready: you can reveal what happened.'; }
+    else { $('reveal').setAttribute('disabled', 'disabled'); $('need').textContent = 'Still to do: ' + s.missing.length + ' choice' + (s.missing.length === 1 ? '' : 's') + ' (' + s.missing.slice(0, 3).join('; ') + (s.missing.length > 3 ? '; and more' : '') + ').'; }
+  }
+  function hideResults() { $('results').hidden = true; $('think').hidden = true; $('simb').hidden = true; $('cards').textContent = ''; $('simb-out').textContent = ''; }
+  $('exercise').addEventListener('change', function () { hideResults(); refresh(); });
+  $('exercise').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  $('reveal').addEventListener('click', function () {
+    var s = answers(); if (s.missing.length) return;
+    var cards = $('cards'); cards.textContent = '';
+    D.cases.forEach(function (c, i) {
+      var pick = s.a[c.id], r = E.runCase(D, c.id, pick.decide), ref = D.reference[c.id];
+      var card = el('div', { class: 'card', role: 'region', 'aria-label': 'Situation ' + (i + 1) });
+      card.appendChild(el('h3', {}, 'Situation ' + (i + 1) + ': ' + c.title));
+      card.appendChild(el('pre', {}, c.call.tool + ' ' + fmt(c.call.args)));
+      card.appendChild(el('p', { class: 'st' }, 'Reply'));
+      card.appendChild(el('pre', {}, JSON.stringify(r.reply, null, 1)));
+      card.appendChild(el('p', { class: 'fb', role: 'status' }, E.feedback(D, c.id, pick.reply)));
+      card.appendChild(el('p', {}, 'Shared list after this request (not visible to the caller): ' + (r.book_after_call.length ? r.book_after_call.join('; ') : 'empty') + '.'));
+      var dtext = pick.decide === 'unsure' ? D.decisions.unsure : (c.decisions.filter(function (d) { return d.key === pick.decide; })[0].label || D.decisions[pick.decide]);
+      card.appendChild(el('p', { class: 'st' }, 'Your chosen next step: ' + dtext));
+      r.decision.replies.forEach(function (rep, k) { card.appendChild(el('pre', {}, 'Reply ' + (k + 1) + ' to that step\n' + JSON.stringify(rep, null, 1))); });
+      card.appendChild(el('p', {}, r.decision.note));
+      card.appendChild(el('p', {}, 'Shared list after your step (not visible to the caller): ' + (r.book_final.length ? r.book_final.join('; ') : 'empty') + '.'));
+      var aft = ref.after[pick.decide];
+      if (aft) { card.appendChild(el('p', { class: 'st' }, 'After your chosen step: ' + (aft.status === 'settled' ? 'settled by what that step returned' : 'still open after that step'))); card.appendChild(el('p', {}, aft.text)); }
+      card.appendChild(el('p', { class: 'small' }, 'The four lists below describe the situation as it stood after the first reply and the task context, before any chosen step. They are not updated by your step.'));
+      card.appendChild(list('From the first reply and task context: what the record shows', ref.known));
+      card.appendChild(list('From the first reply and task context: what it does not show', ref.unknown));
+      card.appendChild(list('From the first reply and task context: next steps the record supports', ref.supported));
+      card.appendChild(list('From the first reply and task context: next steps it does not support', ref.unsupported));
+      var dt = el('details'); dt.appendChild(el('summary', {}, 'Show the recorded events (' + r.events.length + ')'));
+      var ol = el('ol', { class: 'log' }); r.events.forEach(function (ev) { ol.appendChild(el('li', {}, 'Step ' + ev.step + ': ' + E.describe(ev))); });
+      dt.appendChild(ol); card.appendChild(dt);
+      cards.appendChild(card);
+    });
+    var ref = $('reflection'); ref.textContent = ''; D.reflection.forEach(function (q) { ref.appendChild(el('li', {}, q)); });
+    $('results').hidden = false; $('think').hidden = false; $('simb').hidden = false; $('res-h').focus();
+  });
+
+  var sel = $('seed'); D.simb.seeds.forEach(function (s) { sel.appendChild(el('option', { value: String(s) }, String(s))); });
+  $('run-seed').addEventListener('click', function () {
+    var seed = +$('seed').value, out = $('simb-out'); out.textContent = '';
+    out.appendChild(el('p', {}, D.simb.retry_note));
+    D.simb.policies.forEach(function (p) {
+      var r = E.simB(D, seed, p.id), card = el('div', { class: 'card' });
+      card.appendChild(el('h3', {}, p.id + ': ' + p.name));
+      card.appendChild(el('p', {}, p.phases));
+      var t = el('table'); t.appendChild(el('caption', { class: 'small' }, p.id + ' with seed ' + seed));
+      var hr = el('tr'); ['Item', 'What the assistant ends up believing', 'What that belief covers', 'Lines the list actually holds', 'Creates / reads used'].forEach(function (h) { hr.appendChild(el('th', { scope: 'col' }, h)); });
+      var th = el('thead'); th.appendChild(hr); t.appendChild(th); var tb = el('tbody');
+      r.rows.forEach(function (row) { var tr = el('tr'); tr.appendChild(el('th', { scope: 'row' }, row.item)); tr.appendChild(el('td', {}, row.believed)); tr.appendChild(el('td', {}, D.simb.covers[row.believed])); tr.appendChild(el('td', {}, String(row.actual_lines))); tr.appendChild(el('td', {}, row.creates + ' / ' + row.reads)); tb.appendChild(tr); });
+      t.appendChild(tb); card.appendChild(t);
+      var dt = el('details'); dt.appendChild(el('summary', {}, 'Show the scripted events'));
+      var ul = el('ul'); r.rows.forEach(function (row) { row.log.forEach(function (l) { ul.appendChild(el('li', {}, l)); }); }); dt.appendChild(ul); card.appendChild(dt);
+      card.appendChild(el('p', { class: 'small' }, 'Counts for this seed only (they are not a sample): ' + r.summary.items_with_more_than_one_line + ' item(s) with more than one line, ' + r.summary.unresolved_items + ' item(s) left unresolved, ' + r.summary.items_with_no_line + ' item(s) with no line.'));
+      out.appendChild(card);
+    });
+    out.appendChild(el('p', {}, 'Notice what the second policy relies on: a lookup that answers. When the lookup also fails, that policy cannot settle the item either, and reports it as unresolved rather than guessing.'));
+  });
+
+  $('start-again').addEventListener('click', function () {
+    HTMLFormElement.prototype.reset.call($('exercise')); hideResults(); $('notes').value = ''; $('seed').selectedIndex = 0;
+    refresh(); var first = document.querySelector('#cases input'); if (first) first.focus();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

@@ -1,58 +1,41 @@
-# AI Agents — Course 1
+# AI Agents Explained: From Zero to Understanding
 
-**Course ID:** YT-AG01  
-**Instructor:** Mukesh Kumar Singh  
-**Platform:** YouTube  
-**Status:** Published
+Free practical exercises for the YouTube course *AI Agents Explained: From Zero to Understanding* by Mukesh Kumar Singh. The course is for beginners and needs no programming background.
 
-## About This Course
+Website: https://www.mukeshkumarsingh.com/  
+Repository: https://github.com/mukeshkumarsingh-learning/yt-ag01
 
-This course explores the fundamentals of AI agents,
-their architecture, capabilities, limitations and
-practical applications.
+## Start here
 
-The companion repository is designed to support
-learning through practical exercises, interactive
-demonstrations and reproducible examples.
+1. Watch the lessons in order. The playlist link will be added here when the course is live.
+2. To run a practical, download the repository as a ZIP, extract it, and open `practicals/Lxx/index.html` in a modern browser. Opening the HTML file inside a repository viewer only shows its source. Keep each practical's folder intact.
+3. Read the practical's `INSTRUCTIONS.md`. Predict an outcome, inspect the records, then compare your explanation with `solutions.md`. No certification, exam, account, real service, AI model or API is needed.
 
-## Course Resources
+## Practicals
 
-| Resource | Description |
+| ID | Anchor lesson | Activity | Files |
+|---|---|---|---|
+| L01 | Lesson 5 | Classify systems and explain your choices | [practicals/L01](practicals/L01/) |
+| L02 | Lesson 10 | Read a controller trace | [practicals/L02](practicals/L02/) |
+| L03 | Lesson 14 | Compare planning and replanning | [practicals/L03](practicals/L03/) |
+| L04 | Lesson 20 | Select records and recognise stale context | [practicals/L04](practicals/L04/) |
+| L05 | Lesson 25 | Inspect tool calls and errors | [practicals/L05](practicals/L05/) |
+| L06 | Lesson 30 | Compare retries and duplicate writes | [practicals/L06](practicals/L06/) |
+| L07 | Lesson 34 | Inspect handoffs and missing state | Coming later, after independent checking |
+| L08 | Lesson 36 | Choose a suitable support-desk workflow | Coming later, after independent checking |
+| L09 | Lesson 41 | Evaluate task outcomes and uncertainty | Coming later, after independent checking |
+| L10 | Lesson 48 | Capstone: reconstruct a task from evidence | Coming later, after independent checking |
+
+All exercises use fictional, scripted local simulations. They are not live AI inference and are not evidence of real-world performance. Anything you save affects only the exercise on your own screen.
+
+## Licences
+
+Different parts of this repository carry different licences. See [LICENSING.md](LICENSING.md) for the full table.
+
+| Material | Licence |
 |---|---|
-| Lessons | Supplementary learning materials |
-| Labs | Hands-on practical exercises |
-| Demonstrations | Interactive and executable examples |
-| Datasets | Documented synthetic datasets |
-| Solutions | Sample solutions and explanations |
-| Tests | Practical resource validation |
-| References | Additional reading and public sources |
+| Demonstration code (`.js`, `.html`, tests) | MIT, see `LICENSE` |
+| Documentation (`.md` instructions, solutions, guides) | CC BY-NC 4.0, see `LICENSE-DOCS.md` |
+| Original synthetic datasets (scenario and fixture data) | CC BY 4.0, see `LICENSE-DATA.md` |
 
-Resources will be added progressively following
-technical review and release approval.
-
-## Getting Started
-
-Course-specific installation and execution instructions
-will be provided with each practical exercise.
-
-## Important Notice
-
-
-Synthetic examples and simulations are intended for
-educational purposes and do not represent validated
-production systems.
-
-## Instructor
-
-Mukesh Kumar Singh
-
-[Personal Website](https://www.mukeshkumarsingh.com/) |
-[Learning Organisation](https://github.com/mukeshkumarsingh-learning)
-
-## Licence
-
-Licensing terms will be established before public release.
-
----
-
-Copyright © 2026 Mukesh Kumar Singh.
+No affiliation with any employer, institution or training provider is implied.

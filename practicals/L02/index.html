@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L02 - Read a controller trace</title>
+<style>
+  :root { --ink:#1d2733; --muted:#4a5868; --line:#c9d2dc; --accent:#1f6f8b; --bg:#ffffff; --soft:#f3f6f9; --warn:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  .banner { background:#fff6e0; border:1px solid #e3c677; color:var(--warn); padding:10px 12px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; background:var(--soft); }
+  .card .tag { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:10px 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; padding:4px 0; }
+  button, select { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #0b5cad; outline-offset:2px; }
+  .fb { border-left:4px solid var(--accent); padding:8px 12px; background:#eef6fa; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .small { font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>L02 &middot; Read a controller trace</h1>
+  <p class="banner" role="note"><strong>Illustrative scripted simulation &mdash; not live AI inference.</strong>
+    Every choice below is made by a fixed rule written for this lesson. Nothing here is a real model, and nothing leaves your computer.</p>
+</header>
+<main>
+  <section aria-labelledby="goal-h">
+    <h2 id="goal-h">The task</h2>
+    <p id="goal-text"></p>
+    <p class="small">This is a fictional office. The tools are <code>search_rooms</code>, <code>check_availability</code> and <code>create_booking_draft</code>. A draft is saved but never sent.</p>
+  </section>
+
+  <section aria-labelledby="run-h">
+    <h2 id="run-h">Step through the run</h2>
+    <p class="small">Before each reveal, predict what the controller will choose. There is no score. The point is to compare your prediction with what happened and why.</p>
+    <div id="log" aria-live="polite"></div>
+    <div id="predict"></div>
+    <p><button id="restart" type="button">Start again</button></p>
+  </section>
+
+  <section id="roles" aria-labelledby="roles-h" hidden>
+    <h2 id="roles-h">Name the component</h2>
+    <p>For each item in the trace, choose which component produced it. Then press <em>Show feedback</em>. There is no score.</p>
+    <table id="roles-table"><thead><tr><th>#</th><th>What happened</th><th>Your label</th><th>Feedback</th></tr></thead><tbody></tbody></table>
+    <p><button id="roles-check" type="button" class="primary">Show feedback</button></p>
+  </section>
+
+  <section aria-labelledby="think-h">
+    <h2 id="think-h">Think it through</h2>
+    <ol>
+      <li>The check for Cedar failed. What did the controller know about Cedar afterwards, and what did it not know?</li>
+      <li>Which entry in the trace shows that the run ended because the goal was met, and not because something broke?</li>
+      <li>This run used a fixed rule. What would be different if a language model chose the next move? What would still be the same?</li>
+      <li>Every availability check now names a time slot. Why would a reply for 09:00-10:00 not be enough to book 10:00-11:00?</li>
+    </ol>
+  </section>
+</main>
+<footer class="small">
+  <p>AI Agents Explained &middot; L02 &middot; Mode A (deterministic simulation) &middot; Mukesh Kumar Singh &middot; All names and data are fictional. Licence: see LICENSING.md in the course repository.</p>
+</footer>
+<script src="engine.js"></script>
+<script src="scenario.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.L02Engine, S = window.L02_SCENARIO;
+  var trace = E.run(S);
+  var groups = [], i;
+  trace.events.forEach(function (ev) {
+    if (!groups[ev.step - 1]) groups[ev.step - 1] = [];
+    groups[ev.step - 1].push(ev);
+  });
+  var cur = 0;
+  var logEl = document.getElementById('log'), predEl = document.getElementById('predict');
+  document.getElementById('goal-text').textContent = S.goal.text;
+
+  function card(step, text) {
+    var d = document.createElement('div'); d.className = 'card';
+    var t = document.createElement('div'); t.className = 'tag'; t.textContent = 'Step ' + step;
+    var p = document.createElement('div'); p.textContent = text;
+    d.appendChild(t); d.appendChild(p); return d;
+  }
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text; return n;
+  }
+  var MOVES = [
+    { id: 'search_rooms', text: 'Search for rooms that fit the group' },
+    { id: 'check_availability', text: 'Check whether one particular room is free for the requested time slot' },
+    { id: 'create_booking_draft', text: 'Create the booking draft' },
+    { id: 'stop', text: 'Stop and report back' }
+  ];
+  function candidatesSoFar() {
+    for (var s = cur - 1; s >= 0; s--) {
+      var su = groups[s].filter(function (e) { return e.type === 'state_update'; })[0];
+      if (su && su.state.candidates) return su.state.candidates;
+    }
+    return [];
+  }
+
+  function showStep() {
+    predEl.textContent = '';
+    var g = groups[cur];
+    var obs = g[0], dec = g[1];
+    logEl.appendChild(card(obs.step, E.describe(obs)));
+    var form = el('div');
+    var fs1 = el('fieldset'); fs1.appendChild(el('legend', {}, 'Predict the controller\'s next move'));
+    MOVES.forEach(function (m, k) {
+      var lab = el('label'); var r = el('input', { type: 'radio', name: 'move', value: m.id, id: 'mv' + k });
+      lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + m.text)); fs1.appendChild(lab);
+    });
+    form.appendChild(fs1);
+    var fs2 = null;
+    if (candidatesSoFar().length > 0) {
+      fs2 = el('fieldset'); fs2.appendChild(el('legend', {}, 'If it checks a room, which one?'));
+      candidatesSoFar().forEach(function (c, k) {
+        var lab = el('label'); var r = el('input', { type: 'radio', name: 'room', value: c, id: 'rm' + k });
+        lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + c)); fs2.appendChild(lab);
+      });
+      form.appendChild(fs2);
+    }
+    var btn = el('button', { type: 'button', class: 'primary', disabled: 'disabled' }, 'Reveal what happened');
+    form.appendChild(btn); predEl.appendChild(form);
+    function ready() {
+      var m = form.querySelector('input[name=move]:checked');
+      var needRoom = fs2 && m && m.value === 'check_availability';
+      var ok = !!m && (!needRoom || !!form.querySelector('input[name=room]:checked'));
+      if (ok) btn.removeAttribute('disabled'); else btn.setAttribute('disabled', 'disabled');
+    }
+    form.addEventListener('change', ready);
+    btn.addEventListener('click', function () {
+      var m = form.querySelector('input[name=move]:checked').value;
+      var rm = form.querySelector('input[name=room]:checked');
+      var predicted = m + (m === 'check_availability' && rm ? ' (' + rm.value + ')' : '');
+      var actual = dec.choice + (dec.args && dec.args.room ? ' (' + dec.args.room + ')' : '');
+      var match = (m === dec.choice) && (dec.choice !== 'check_availability' || (!!rm && rm.value === dec.args.room));
+      g.slice(1).forEach(function (ev) { logEl.appendChild(card(ev.step, E.describe(ev))); });
+      var fb = el('div', { class: 'fb', role: 'status' },
+        (match ? 'Your prediction matched. ' : 'Your prediction differed. ') +
+        'You predicted: ' + predicted + '. The controller chose: ' + actual + '. Reason: ' + dec.rationale);
+      logEl.appendChild(fb);
+      predEl.textContent = '';
+      if (g[g.length - 1].type === 'stop') { document.getElementById('roles').hidden = false; buildRoles(); fb.setAttribute('tabindex', '-1'); fb.focus(); }
+      else {
+        var next = el('button', { type: 'button', class: 'primary' }, 'Next step');
+        next.addEventListener('click', function () { cur++; showStep(); });
+        predEl.appendChild(next); next.focus();
+      }
+    });
+    fs1.querySelector('input').focus();
+  }
+
+  function buildRoles() {
+    var tb = document.querySelector('#roles-table tbody'); tb.textContent = '';
+    var keys = Object.keys(E.ROLE_LABELS);
+    trace.events.forEach(function (ev, n) {
+      var tr = el('tr'); tr.appendChild(el('td', {}, String(n + 1)));
+      tr.appendChild(el('td', {}, 'Step ' + ev.step + ': ' + E.describe(ev)));
+      var td = el('td'); var sel = el('select', { 'aria-label': 'Component for item ' + (n + 1) });
+      sel.appendChild(el('option', { value: '' }, 'Choose...'));
+      keys.forEach(function (k) { sel.appendChild(el('option', { value: k }, E.ROLE_LABELS[k])); });
+      td.appendChild(sel); tr.appendChild(td);
+      var fb = el('td', { 'data-answer': ev.type, 'data-fb': '1' }); tr.appendChild(fb);
+      tb.appendChild(tr);
+    });
+  }
+  document.getElementById('roles-check').addEventListener('click', function () {
+    document.querySelectorAll('#roles-table tbody tr').forEach(function (tr) {
+      var sel = tr.querySelector('select'), fb = tr.querySelector('[data-fb]');
+      var ans = fb.getAttribute('data-answer');
+      fb.textContent = (sel.value === ans ? 'Yes. ' : (sel.value ? 'Not quite. ' : 'No choice made. ')) + 'This is the: ' + E.ROLE_LABELS[ans] + '.';
+    });
+  });
+  document.getElementById('restart').addEventListener('click', function () {
+    cur = 0; logEl.textContent = ''; predEl.textContent = ''; document.getElementById('roles').hidden = true; showStep();
+  });
+  showStep();
+})();
+</script>
+</body>
+</html>

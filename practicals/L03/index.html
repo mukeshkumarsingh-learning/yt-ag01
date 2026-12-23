@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03 - Compare a fixed plan with feedback-driven replanning</title>
+<style>
+  :root { --ink:#1d2733; --muted:#4a5868; --line:#c9d2dc; --accent:#1f6f8b; --bg:#ffffff; --soft:#f3f6f9; --warn:#7a4b00; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.5rem; margin: 8px 0; }
+  h2 { font-size: 1.15rem; margin-top: 28px; }
+  .banner { background:#fff6e0; border:1px solid #e3c677; color:var(--warn); padding:10px 12px; border-radius:6px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; margin:10px 0; background:var(--soft); }
+  .card .tag { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:12px 0; padding:10px 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; padding:4px 0; }
+  button, select { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #0b5cad; outline-offset:2px; }
+  .fb { border-left:4px solid var(--accent); padding:8px 12px; background:#eef6fa; margin:10px 0; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+  .small { font-size:.9rem; color:var(--muted); }
+  textarea, input[type=number] { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  textarea { width:100%; min-height:5em; }
+  .need { color:var(--muted); font-size:.9rem; min-height:1.4em; }
+  details { margin:8px 0; } summary { cursor:pointer; padding:4px 0; }
+  ol.log { padding-left:1.4em; } ol.log li { margin:4px 0; }
+  .st { font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>L03 &middot; Compare a fixed plan with feedback-driven replanning</h1>
+  <p class="banner" role="note"><strong>Illustrative scripted simulation, not live AI inference.</strong> Every choice is made by a fixed rule written for this lesson. Scenarios A to C are identical every time (SIM-A). Scenario D uses a seed to vary which scripted lookups time out and the order templates are listed (SIM-B); that variation is not a measurement of how real systems fail. There is no score. Nothing is saved or sent.</p>
+  <p>Course: AI Agents Explained &middot; Anchor lesson: Lesson 14 &middot; About 30 minutes &middot; No internet needed.</p>
+</header>
+<main>
+  <section aria-labelledby="task-h">
+    <h2 id="task-h">The task</h2>
+    <p id="task-text"></p>
+    <p><strong>Constraint that must survive every route:</strong> the handout must contain these fields: <span id="req"></span>.</p>
+    <p class="small">Three fictional plans attempt the same task. Two follow steps written in advance; one revises its remaining plan from the results it gets. All three are rules, so none of them shows how a language model would behave.</p>
+  </section>
+
+  <section aria-labelledby="sc-h">
+    <h2 id="sc-h">1. Choose a scenario</h2>
+    <fieldset id="scenarios"><legend>Scenario</legend></fieldset>
+    <div id="seedbox" hidden>
+      <label for="seed">Seed (a whole number)</label>
+      <input id="seed" type="number" min="1" max="999" step="1" value="1">
+      <button type="button" id="seed-next">Use the next seed</button>
+      <p class="small">The same seed always gives the same run. A different seed changes which lookups time out and the order templates are listed.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="pr-h">
+    <h2 id="pr-h">2. Predict before you run</h2>
+    <p>For each plan, what do you expect the final outcome to be? Any answer is fine, including &ldquo;Not sure&rdquo;.</p>
+    <div id="predict"></div>
+    <p class="need" id="need" role="status" aria-live="polite"></p>
+    <p><button type="button" class="primary" id="run" disabled>Run the three plans</button></p>
+  </section>
+
+  <section id="results" hidden aria-labelledby="res-h">
+    <h2 id="res-h" tabindex="-1">3. What happened</h2>
+    <div id="cards"></div>
+    <div id="others"></div>
+  </section>
+
+  <section id="think" hidden aria-labelledby="think-h">
+    <h2 id="think-h">4. Think it through</h2>
+    <ol>
+      <li>In scenario A, two plans reacted to the unavailable template. What did the fixed fallback know about the template it chose, and what did the revised plan find out before choosing?</li>
+      <li>The fill step reported that it dropped a field. Which plan used that information, and which did not? What does a finished plan tell you about the quality of its result?</li>
+      <li>In scenario B no template keeps every field. Why is stopping to ask a person a reasonable outcome, and what would be lost by quietly dropping the field?</li>
+      <li>In scenario D, change the seed a few times. Which plans end in different ways, and why is that variation not a statement about how often real systems fail?</li>
+    </ol>
+    <label for="notes">Your own notes (stay in this page; nothing is saved or checked)</label>
+    <textarea id="notes" rows="4"></textarea>
+    <p><button type="button" id="again">Choose another scenario or seed</button></p>
+  </section>
+</main>
+<footer class="small"><p>AI Agents Explained &middot; L03 &middot; Modes A and B (scripted simulation) &middot; Mukesh Kumar Singh &middot; All names and data are fictional. Licence: see LICENSING.md in the course repository.</p></footer>
+<script src="l03.js"></script>
+<script src="scenario.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.L03Engine, D = window.L03_DATA;
+  var PRED = [['with_note', 'A draft that includes every required field'], ['without_note', 'A draft that is missing a required field'],
+    ['no_draft', 'No draft'], ['unsure', 'Not sure']];
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text) n.textContent = text; return n;
+  }
+  document.getElementById('task-text').textContent = D.task.text;
+  document.getElementById('req').textContent = D.task.required_fields.join(', ');
+
+  var scFs = document.getElementById('scenarios');
+  D.scenarios.forEach(function (s, i) {
+    var lab = el('label'); var r = el('input', { type: 'radio', name: 'scenario', value: s.id, id: 'sc' + s.id });
+    if (i === 0) r.setAttribute('checked', 'checked');
+    lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + s.id + ': ' + s.title + ' (' + s.mode + ')')); scFs.appendChild(lab);
+  });
+  var pred = document.getElementById('predict');
+  E.CONTROLLERS.forEach(function (c) {
+    var fs = el('fieldset'); fs.appendChild(el('legend', {}, c.label + ': expected outcome'));
+    PRED.forEach(function (p, k) {
+      var lab = el('label'); var r = el('input', { type: 'radio', name: 'p-' + c.id, value: p[0], id: 'p-' + c.id + k });
+      lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + p[1])); fs.appendChild(lab);
+    });
+    pred.appendChild(fs);
+  });
+  var runBtn = document.getElementById('run'), need = document.getElementById('need');
+  function scenario() { return document.querySelector('input[name=scenario]:checked').value; }
+  function seed() { var v = parseInt(document.getElementById('seed').value, 10); return (v >= 1 && v <= 999) ? v : 1; }
+  function readPred() { var o = {}; E.CONTROLLERS.forEach(function (c) { var x = document.querySelector('input[name=p-' + c.id + ']:checked'); o[c.id] = x ? x.value : null; }); return o; }
+  function refresh() {
+    var sc = E.scenarioById(D, scenario());
+    document.getElementById('seedbox').hidden = sc.mode !== 'SIM-B';
+    var p = readPred(), left = E.CONTROLLERS.filter(function (c) { return !p[c.id]; });
+    if (left.length === 0) { runBtn.removeAttribute('disabled'); need.textContent = 'Ready: you can run the three plans.'; }
+    else { runBtn.setAttribute('disabled', 'disabled'); need.textContent = 'Still to do: choose an expected outcome for ' + left.map(function (c) { return c.label.toLowerCase(); }).join('; ') + '.'; }
+  }
+  document.querySelector('main').addEventListener('change', function (e) { if (e.target.name && e.target.name.indexOf('p-') === 0 || e.target.name === 'scenario') refresh(); });
+  document.getElementById('seed-next').addEventListener('click', function () { var s = document.getElementById('seed'); s.value = (seed() % 999) + 1; });
+
+  function plainArgs(a) { return a ? Object.keys(a).map(function (k) { return k + ': ' + (typeof a[k] === 'object' ? '[details]' : a[k]); }).join(', ') : ''; }
+
+  function card(c, trace, verdict, align, p) {
+    var d = el('div', { class: 'card', role: 'region', 'aria-label': c.label });
+    d.appendChild(el('h3', {}, c.label));
+    d.appendChild(el('p', {}, E.STOP_TEXT[trace.termination_reason]));
+    var chk = el('p'); chk.appendChild(el('span', { class: 'st' }, 'Result check (applied by this exercise, not by the plan): '));
+    chk.appendChild(document.createTextNode(E.VERDICT_TEXT[verdict.verdict] + (verdict.missing.length ? ' Missing: ' + verdict.missing.join(', ') + '.' : '')));
+    d.appendChild(chk);
+    if (trace.final_state.draft) d.appendChild(el('p', {}, 'Draft ' + trace.final_state.draft.id + ' (' + trace.final_state.draft.status + ', not sent or printed) uses the ' + trace.final_state.draft.template + ' template with fields: ' + trace.final_state.draft.fields.join(', ') + '.'));
+    if (verdict.droppedReported.length) d.appendChild(el('p', {}, 'The fill step reported that it dropped: ' + verdict.droppedReported.join(', ') + '. ' +
+      (trace.controller === 'replan' ? '' : 'This plan has no step that reads that report, so nothing acted on it.')));
+    d.appendChild(el('p', { class: 'fb', role: 'status' }, 'You expected: ' + (PRED.filter(function (x) { return x[0] === p; })[0][1]) + '. ' + E.compareToPrediction(p, verdict.verdict)));
+    var t = el('table'); t.appendChild(el('caption', { class: 'small' }, 'Original plan compared with what was recorded'));
+    var th = el('thead'), tr = el('tr'); ['Planned step', 'What the record shows'].forEach(function (h) { tr.appendChild(el('th', { scope: 'col' }, h)); }); th.appendChild(tr); t.appendChild(th);
+    var tb = el('tbody');
+    align.rows.forEach(function (r) {
+      var row = el('tr'); row.appendChild(el('td', {}, r.tool + ' (' + plainArgs(r.args) + ')'));
+      row.appendChild(el('td', {}, E.STATUS_TEXT[r.status] + (r.actual && r.status === 'changed' ? ' (' + plainArgs(r.actual.args) + ')' : '')));
+      tb.appendChild(row);
+    });
+    align.added.forEach(function (a) { var row = el('tr'); row.appendChild(el('td', {}, 'Not in the original plan')); row.appendChild(el('td', {}, 'added: ' + a.tool + ' (' + plainArgs(a.args) + ')')); tb.appendChild(row); });
+    t.appendChild(tb); d.appendChild(t);
+    var dt = el('details'); dt.appendChild(el('summary', {}, 'Show the recorded trace (' + trace.events.length + ' items)'));
+    var ol = el('ol', { class: 'log' }); trace.events.forEach(function (ev) { ol.appendChild(el('li', {}, 'Step ' + ev.step + ': ' + E.describe(ev))); });
+    dt.appendChild(ol); d.appendChild(dt);
+    return d;
+  }
+
+  function outcomeWord(t) { var v = E.evaluate(t, D).verdict; return (v === 'no_draft' ? 'no draft (' + t.termination_reason.replace(/_/g, ' ') + ')' : v === 'draft_meets_constraints' ? 'complete draft' : 'draft missing a field') + (t.final_state.draft ? ', ' + t.final_state.draft.template : ''); }
+
+  runBtn.addEventListener('click', function () {
+    var sid = scenario(), sd = seed(), p = readPred(), sc = E.scenarioById(D, sid);
+    var cards = document.getElementById('cards'); cards.textContent = '';
+    E.CONTROLLERS.forEach(function (c) {
+      var tr = E.run(D, sid, c.id, sd);
+      cards.appendChild(card(c, tr, E.evaluate(tr, D), E.alignPlan(tr, D), p[c.id]));
+    });
+    document.getElementById('res-h').textContent = '3. What happened' + (sc.mode === 'SIM-B' ? ' (scenario ' + sid + ', seed ' + sd + ')' : ' (scenario ' + sid + ')');
+    var others = document.getElementById('others'); others.textContent = '';
+    if (sc.mode === 'SIM-B') {
+      var dt = el('details'); dt.appendChild(el('summary', {}, 'See how seeds 1 to 10 end'));
+      dt.appendChild(el('p', { class: 'small' }, 'These are scripted runs of this fixture, not evidence about real systems. Look at the different ways a run can end, not at how many of each there are.'));
+      var t = el('table'); var h = el('tr'); ['Seed'].concat(E.CONTROLLERS.map(function (c) { return c.label; })).forEach(function (x) { h.appendChild(el('th', { scope: 'col' }, x)); });
+      var th = el('thead'); th.appendChild(h); t.appendChild(th); var tb = el('tbody');
+      for (var s = 1; s <= 10; s++) { var r = el('tr'); r.appendChild(el('th', { scope: 'row' }, String(s)));
+        E.CONTROLLERS.forEach(function (c) { r.appendChild(el('td', {}, outcomeWord(E.run(D, sid, c.id, s)))); }); tb.appendChild(r); }
+      t.appendChild(tb); dt.appendChild(t); others.appendChild(dt);
+    }
+    document.getElementById('results').hidden = false; document.getElementById('think').hidden = false;
+    var h2 = document.getElementById('res-h'); h2.focus();
+  });
+  document.getElementById('again').addEventListener('click', function () {
+    document.getElementById('results').hidden = true; document.getElementById('think').hidden = true;
+    [].slice.call(document.querySelectorAll('input[name^=p-]')).forEach(function (r) { r.checked = false; });
+    document.getElementById('notes').value = ''; refresh();
+    document.getElementById('scenarios').querySelector('input').focus();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

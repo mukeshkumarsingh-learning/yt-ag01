@@ -1,0 +1,312 @@
+{
+  "scenario_id": "L02",
+  "provenance": "SIM-A",
+  "terminated": true,
+  "termination_reason": "goal_met",
+  "steps_used": 5,
+  "events": [
+    {
+      "step": 1,
+      "type": "observation",
+      "source": "user_request",
+      "summary": "Find an available meeting room for 6 people on Tuesday 10:00-11:00 and draft a booking."
+    },
+    {
+      "step": 1,
+      "type": "decision",
+      "choice": "search_rooms",
+      "args": {
+        "min_capacity": 6
+      },
+      "rationale": "There is no room list yet, so search for rooms that fit the group.",
+      "provenance": "scripted rule, not model inference"
+    },
+    {
+      "step": 1,
+      "type": "tool_call",
+      "tool": "search_rooms",
+      "args": {
+        "min_capacity": 6
+      }
+    },
+    {
+      "step": 1,
+      "type": "tool_result",
+      "tool": "search_rooms",
+      "result": {
+        "ok": true,
+        "rooms": [
+          {
+            "name": "Cedar",
+            "capacity": 8
+          },
+          {
+            "name": "Willow",
+            "capacity": 6
+          },
+          {
+            "name": "Atlas",
+            "capacity": 12
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "type": "state_update",
+      "changes": [
+        "candidates = [Cedar, Willow, Atlas]"
+      ],
+      "state": {
+        "candidates": [
+          "Cedar",
+          "Willow",
+          "Atlas"
+        ],
+        "checked": {},
+        "errors": [],
+        "selected": null,
+        "draft": null
+      }
+    },
+    {
+      "step": 2,
+      "type": "observation",
+      "source": "tool_result",
+      "summary": "3 rooms fit: Cedar, Willow, Atlas"
+    },
+    {
+      "step": 2,
+      "type": "decision",
+      "choice": "check_availability",
+      "args": {
+        "room": "Cedar",
+        "slot": "Tuesday 10:00-11:00"
+      },
+      "rationale": "Check the first room on the list that has not been checked yet, for the requested slot.",
+      "provenance": "scripted rule, not model inference"
+    },
+    {
+      "step": 2,
+      "type": "tool_call",
+      "tool": "check_availability",
+      "args": {
+        "room": "Cedar",
+        "slot": "Tuesday 10:00-11:00"
+      }
+    },
+    {
+      "step": 2,
+      "type": "tool_result",
+      "tool": "check_availability",
+      "result": {
+        "ok": false,
+        "error": "timeout",
+        "detail": "calendar service did not respond"
+      }
+    },
+    {
+      "step": 2,
+      "type": "state_update",
+      "changes": [
+        "checked.Cedar = error",
+        "errors += Cedar:timeout"
+      ],
+      "state": {
+        "candidates": [
+          "Cedar",
+          "Willow",
+          "Atlas"
+        ],
+        "checked": {
+          "Cedar": "error"
+        },
+        "errors": [
+          {
+            "room": "Cedar",
+            "error": "timeout"
+          }
+        ],
+        "selected": null,
+        "draft": null
+      }
+    },
+    {
+      "step": 3,
+      "type": "observation",
+      "source": "tool_result",
+      "summary": "check_availability failed: timeout"
+    },
+    {
+      "step": 3,
+      "type": "decision",
+      "choice": "check_availability",
+      "args": {
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00"
+      },
+      "rationale": "The earlier check failed, so that room's status is unknown. The rule moves on to the next unchecked room.",
+      "provenance": "scripted rule, not model inference"
+    },
+    {
+      "step": 3,
+      "type": "tool_call",
+      "tool": "check_availability",
+      "args": {
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00"
+      }
+    },
+    {
+      "step": 3,
+      "type": "tool_result",
+      "tool": "check_availability",
+      "result": {
+        "ok": true,
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00",
+        "status": "free"
+      }
+    },
+    {
+      "step": 3,
+      "type": "state_update",
+      "changes": [
+        "checked.Willow = free",
+        "selected = Willow"
+      ],
+      "state": {
+        "candidates": [
+          "Cedar",
+          "Willow",
+          "Atlas"
+        ],
+        "checked": {
+          "Cedar": "error",
+          "Willow": "free"
+        },
+        "errors": [
+          {
+            "room": "Cedar",
+            "error": "timeout"
+          }
+        ],
+        "selected": "Willow",
+        "draft": null
+      }
+    },
+    {
+      "step": 4,
+      "type": "observation",
+      "source": "tool_result",
+      "summary": "Willow is free for Tuesday 10:00-11:00"
+    },
+    {
+      "step": 4,
+      "type": "decision",
+      "choice": "create_booking_draft",
+      "args": {
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00"
+      },
+      "rationale": "A room is confirmed free for the requested slot, so create the booking draft.",
+      "provenance": "scripted rule, not model inference"
+    },
+    {
+      "step": 4,
+      "type": "tool_call",
+      "tool": "create_booking_draft",
+      "args": {
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00"
+      }
+    },
+    {
+      "step": 4,
+      "type": "tool_result",
+      "tool": "create_booking_draft",
+      "result": {
+        "ok": true,
+        "draft_id": "D-1",
+        "room": "Willow",
+        "slot": "Tuesday 10:00-11:00",
+        "status": "draft"
+      }
+    },
+    {
+      "step": 4,
+      "type": "state_update",
+      "changes": [
+        "draft = D-1 for Willow, Tuesday 10:00-11:00 (draft)"
+      ],
+      "state": {
+        "candidates": [
+          "Cedar",
+          "Willow",
+          "Atlas"
+        ],
+        "checked": {
+          "Cedar": "error",
+          "Willow": "free"
+        },
+        "errors": [
+          {
+            "room": "Cedar",
+            "error": "timeout"
+          }
+        ],
+        "selected": "Willow",
+        "draft": {
+          "id": "D-1",
+          "room": "Willow",
+          "slot": "Tuesday 10:00-11:00",
+          "status": "draft"
+        }
+      }
+    },
+    {
+      "step": 5,
+      "type": "observation",
+      "source": "tool_result",
+      "summary": "Draft D-1 saved for Willow, Tuesday 10:00-11:00 (status: draft, not sent)"
+    },
+    {
+      "step": 5,
+      "type": "decision",
+      "choice": "stop",
+      "args": null,
+      "rationale": "A draft exists. Sending it needs the requester's approval, so the run stops here.",
+      "provenance": "scripted rule, not model inference"
+    },
+    {
+      "step": 5,
+      "type": "stop",
+      "reason": "goal_met",
+      "detail": "A draft exists. Sending it needs the requester's approval, so the run stops here."
+    }
+  ],
+  "final_state": {
+    "candidates": [
+      "Cedar",
+      "Willow",
+      "Atlas"
+    ],
+    "checked": {
+      "Cedar": "error",
+      "Willow": "free"
+    },
+    "errors": [
+      {
+        "room": "Cedar",
+        "error": "timeout"
+      }
+    ],
+    "selected": "Willow",
+    "draft": {
+      "id": "D-1",
+      "room": "Willow",
+      "slot": "Tuesday 10:00-11:00",
+      "status": "draft"
+    }
+  }
+}

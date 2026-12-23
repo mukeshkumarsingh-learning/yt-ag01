@@ -1,0 +1,52 @@
+// Headless Chrome (CDP, no installs) walkthrough for L03. PAGE=<abs index.html> PORT=<n> node tools/drive_l03.js
+const { spawn } = require('child_process'); const http = require('http'); const WebSocket = globalThis.WebSocket;
+(async () => {
+  const chrome = spawn('google-chrome', ['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+process.env.PORT,'--user-data-dir=/tmp/cprof'+process.env.PORT,'about:blank'], {stdio:'ignore'});
+  const get = (u) => new Promise((res, rej) => http.get(u, r => { let d=''; r.on('data', c=>d+=c); r.on('end', ()=>res(JSON.parse(d))); }).on('error', rej));
+  let tabs; for (let i=0;i<40;i++){ try { tabs = await get('http://127.0.0.1:'+process.env.PORT+'/json'); if (tabs.length) break; } catch(e){} await new Promise(r=>setTimeout(r,250)); }
+  const ws = new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl); await new Promise(r=>ws.onopen=r);
+  let id=0; const pending={}; const errors=[];
+  ws.onmessage = (m)=>{ const d=JSON.parse(m.data); if(d.id&&pending[d.id]){pending[d.id](d);delete pending[d.id];} if(d.method==='Runtime.exceptionThrown') errors.push(d.params.exceptionDetails.text+' '+(d.params.exceptionDetails.exception&&d.params.exceptionDetails.exception.description||'')); };
+  const send=(method,params={})=>new Promise(r=>{const i=++id;pending[i]=r;ws.send(JSON.stringify({id:i,method,params}));});
+  const ev=async(expr)=>{const r=await send('Runtime.evaluate',{expression:expr,returnByValue:true});return r.result.result.value;};
+  await send('Runtime.enable'); await send('Page.enable'); await send('Page.navigate',{url:'file://'+process.env.PAGE}); await new Promise(r=>setTimeout(r,800));
+  const out=[]; const ok=(n,v)=>out.push((v?'PASS ':'FAIL ')+n);
+  const pick=(c,v)=>ev(`document.querySelector('input[name=p-${c}][value=${v}]').click()`);
+  ok('banner states not live AI inference', await ev("/not live AI inference/i.test(document.querySelector('.banner').textContent)"));
+  ok('run disabled at start', await ev("document.getElementById('run').disabled"));
+  ok('results hidden at start', await ev("document.getElementById('results').hidden && document.getElementById('think').hidden"));
+  ok('no reference answers in page text before run', !(await ev("/Plain-Access|Draft H-1|prediction (matched|differed)/i.test(document.body.innerText)")));
+  await pick('fixed','no_draft'); await pick('fallback','with_note');
+  ok('run still disabled with 2 of 3 predictions', await ev("document.getElementById('run').disabled"));
+  ok('need-line names the missing plan', await ev("/feedback-driven replanning/i.test(document.getElementById('need').textContent)"));
+  await pick('replan','unsure');
+  ok('run enabled after 3 predictions (incl. Not sure)', await ev("!document.getElementById('run').disabled"));
+  await ev("document.getElementById('run').click()");
+  ok('results + think sections shown', await ev("!document.getElementById('results').hidden && !document.getElementById('think').hidden"));
+  ok('3 plan cards', (await ev("document.querySelectorAll('#cards .card').length"))===3);
+  out.push('card 2 text: '+await ev("document.querySelectorAll('#cards .card')[1].querySelector('.fb').textContent"));
+  out.push('card 1 feedback: '+await ev("document.querySelectorAll('#cards .card')[0].querySelector('.fb').textContent"));
+  ok('card 3 (replanning) reports Plain-Access draft', await ev("/Plain-Access/.test(document.querySelectorAll('#cards .card')[2].textContent)"));
+  ok('fallback card says no step read the dropped report', await ev("/no step that reads that report/.test(document.querySelectorAll('#cards .card')[1].textContent)"));
+  ok('plan-vs-record table has 3 planned rows per card', await ev("[...document.querySelectorAll('#cards .card')].every(c=>c.querySelectorAll('tbody tr').length>=3)"));
+  ok('trace detail has 5 items per step group (replan ~ many)', (await ev("document.querySelectorAll('#cards .card')[2].querySelectorAll('ol.log li').length"))>20);
+  out.push('score-word hits: '+await ev("(document.body.innerText.replace(/There is no score\\./,'').match(/\\b(score|graded?|points|correct|wrong|well done)\\b/ig)||[]).join(',')")); ok('no score/grade wording', !(await ev("/\\b(score|graded?|points|correct|wrong|well done)\\b/i.test(document.body.innerText.replace(/There is no score\\./,''))")));
+  ok('focus moved to results heading', await ev("document.activeElement.id==='res-h'"));
+  // scenario D with seeds
+  await ev("document.getElementById('again').click()");
+  ok('restart hides results and clears predictions', await ev("document.getElementById('results').hidden && !document.querySelector('input[name^=p-]:checked')"));
+  await ev("document.getElementById('scD').click()"); await ev("document.getElementById('scD').dispatchEvent(new Event('change',{bubbles:true}))");
+  ok('seed box shown only for SIM-B', await ev("!document.getElementById('seedbox').hidden"));
+  await ev("document.getElementById('seed').value='6'");
+  for (const c of ['fixed','fallback','replan']) await pick(c,'unsure');
+  await ev("document.getElementById('run').click()");
+  ok('heading names scenario and seed', await ev("/scenario D, seed 6/.test(document.getElementById('res-h').textContent)"));
+  const t6 = await ev("document.querySelectorAll('#cards .card')[2].querySelector('ol.log').textContent.length");
+  await ev("document.getElementById('again').click()"); await ev("document.getElementById('scD').click()"); await ev("document.getElementById('seed').value='6'");
+  for (const c of ['fixed','fallback','replan']) await pick(c,'unsure'); await ev("document.getElementById('run').click()");
+  ok('same seed reproduces the same trace in the browser', t6 === await ev("document.querySelectorAll('#cards .card')[2].querySelector('ol.log').textContent.length"));
+  ok('seed table has 10 rows and SIM-B caveat', await ev("document.querySelectorAll('#others tbody tr').length===10 && /not evidence about real systems/.test(document.getElementById('others').textContent)"));
+  ok('scenario B shows needs-a-person outcome', await (async()=>{ await ev("document.getElementById('again').click()"); await ev("document.getElementById('scB').click()"); for (const c of ['fixed','fallback','replan']) await pick(c,'no_draft'); await ev("document.getElementById('run').click()"); return ev("/ask a person|person to decide/.test(document.querySelectorAll('#cards .card')[2].textContent)"); })());
+  ok('no JS errors', errors.length===0); if(errors.length) out.push(JSON.stringify(errors));
+  console.log(out.join('\n')); ws.close(); chrome.kill(); process.exit(0);
+})().catch(e=>{console.error('driver error',e);process.exit(1);});
