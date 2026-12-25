@@ -8,6 +8,7 @@ No programming experience is required.
 
 ## Course and resources
 
+- **Watch the 48-lecture course:** [AI Agents Explained — YouTube Playlist](https://www.youtube.com/playlist?list=PLESRTiomEJbE)
 - **Instructor website:** https://www.mukeshkumarsingh.com/
 - **YouTube channel:** https://www.youtube.com/@MukeshKumarSinghLearning
 - **GitHub repository:** https://github.com/mukeshkumarsingh-learning/yt-ag01
